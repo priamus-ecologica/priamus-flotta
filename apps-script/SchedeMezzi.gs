@@ -29,7 +29,7 @@ const SM_RIGA_DATI = 6;
 const SM_VOCI = ["LEASING", "NOLEGGIO", "MUTUO", "ACQUISTO", "ANTICIPO",
   "ASSICURAZIONE", "KASKO", "BOLLO", "REVISIONE", "IMMATRICOLAZIONE",
   "INDICIZZAZIONE", "CONTR. MANUTENZIONE", "RIPARAZIONI", "RICAMBI",
-  "PNEUMATICI", "LAVAGGIO", "TELEPASS", "ADBLUE", "SATELLITARE"];
+  "PNEUMATICI", "LAVAGGIO", "TELEPASS", "ADBLUE", "SATELLITARE", "AUTISTI"];
 
 // Riga del TOTALE delle spese (sotto l'ultima voce) e intervallo delle voci,
 // usati anche dai riepiloghi: se si aggiunge una voce, si spostano da soli.
