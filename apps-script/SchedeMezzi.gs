@@ -29,7 +29,14 @@ const SM_RIGA_DATI = 6;
 const SM_VOCI = ["LEASING", "NOLEGGIO", "MUTUO", "ACQUISTO", "ANTICIPO",
   "ASSICURAZIONE", "KASKO", "BOLLO", "REVISIONE", "IMMATRICOLAZIONE",
   "INDICIZZAZIONE", "CONTR. MANUTENZIONE", "RIPARAZIONI", "RICAMBI",
-  "PNEUMATICI", "LAVAGGIO"];
+  "PNEUMATICI", "LAVAGGIO", "TELEPASS", "ADBLUE", "SATELLITARE"];
+
+// Riga del TOTALE delle spese (sotto l'ultima voce) e intervallo delle voci,
+// usati anche dai riepiloghi: se si aggiunge una voce, si spostano da soli.
+const SM_RIGA_TOT_SPESE = SM_RIGA_DATI + SM_VOCI.length;
+function smRangeSpese_(lettera) {
+  return lettera + SM_RIGA_DATI + ':' + lettera + (SM_RIGA_TOT_SPESE - 1);
+}
 
 // Scrive il blocco spese: voci fisse + SUMIFS
 function smSpese_(sh, colVoce) {
@@ -1387,7 +1394,7 @@ function smCreaSchedaCamion_(s, mezzo) {
     ["", "", ""],
     ["RICAVI",            '=SUM(H6:H' + ULT + ')', '#,##0.00 "€"'],
     ["Gasolio",           '=SUM(O6:O' + ULT + ')', '#,##0.00 "€"'],
-    ["Spese",             '=SUM(S6:S21)', '#,##0.00 "€"'],
+    ["Spese",             '=SUM(' + smRangeSpese_('S') + ')', '#,##0.00 "€"'],
     ["MARGINE",           '=V10-V11-V12', '#,##0.00 "€"'],
     ["", "", ""],
     ["Litri",             '=SUM(N6:N' + ULT + ')', "#,##0.0"],
@@ -1582,7 +1589,7 @@ function smCreaSchedaRimorchio_(s, mezzo) {
     ["Km",                  '=SUM(E' + SM_RIGA_DATI + ':E)', "#,##0"],
     ["Tonnellate",          '=SUM(F' + SM_RIGA_DATI + ':F)', "#,##0.0"],
     ["", "", ""],
-    ["SPESE DEL MESE",      '=SUM(I6:I21)', '#,##0.00 "€"'],
+    ["SPESE DEL MESE",      '=SUM(' + smRangeSpese_('I') + ')', '#,##0.00 "€"'],
     ["", "", ""],
     ["Costo per viaggio",   '=IFERROR(L10/L5;"")', '#,##0.00 "€"'],
     ["Costo per giorno",    '=IFERROR(L10/L6;"")', '#,##0.00 "€"'],
