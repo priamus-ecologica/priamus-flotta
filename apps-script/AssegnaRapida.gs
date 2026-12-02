@@ -54,6 +54,7 @@ function onOpen() {
     .addItem("Sistema il mese nelle schede", "SISTEMA_MESE_SCHEDE")
     .addSeparator()
     .addItem("Crea il registro del mese", "CREA_REGISTRO_MESE")
+    .addItem("Registro mese: tieni il filtro sempre aggiornato", "ATTIVA_FILTRO_AUTO")
     .addItem("Compila €/km", "COMPILA_EURO_KM")
     .addSeparator()
     .addItem("Crea/aggiorna le schede", "CREA_SCHEDE")

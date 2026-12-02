@@ -807,6 +807,7 @@ function CREA_REGISTRO_MESE() {
   // e Google rifiuta di bloccare colonne che la taglierebbero a meta'.
   sh.getRange(rTest, 1, U - rTest + 1, 20).createFilter();
   smInstallaTriggerModifica_();             // Dal/al e Tratta applicano il filtro da soli
+  smInstallaTriggerFiltroAuto_();           // e il filtro si rimette a posto da solo quando arrivano viaggi nuovi
   smApplicaFiltri_(sh);                     // il periodo vale subito anche per l'elenco
   SpreadsheetApp.flush();
 
@@ -1946,6 +1947,64 @@ function SM_SU_MODIFICA(e) {
   // riga 2: B2 (dal), D2 (al), G2:I2 (tratta)
   if (e.range.getRow() !== 2 || e.range.getColumn() > 9) return;
   smApplicaFiltri_(sh);
+  try { smInstallaTriggerFiltroAuto_(); } catch (err) {}   // la prima volta accende il controllo automatico
+}
+
+
+// ------------------------------------------------------------
+//  FILTRO DEL REGISTRO DEL MESE SEMPRE A POSTO
+//  Il filtro di Google nasconde le righe per POSIZIONE e non si
+//  ricalcola da solo: quando l'app aggiunge o chiude un viaggio le
+//  righe scorrono e qualche viaggio del periodo restava nascosto.
+//  Questa funzione gira ogni minuto: se le date (o le tratte) dell'elenco
+//  sono cambiate dall'ultima volta, riapplica il filtro. Se non e'
+//  cambiato niente non tocca nulla.
+// ------------------------------------------------------------
+function SM_FILTRO_AUTO() {
+  const ora = Number(Utilities.formatDate(new Date(), "Europe/Rome", "H"));
+  if (ora < 5) return;                                   // di notte non serve
+  const s = SpreadsheetApp.getActiveSpreadsheet();
+  const sh = s.getSheetByName(SM_FOGLIO_REGISTRO);
+  if (!sh) return;
+  const filtro = sh.getFilter();
+  if (!filtro) return;
+  const rg = filtro.getRange();
+  const r1 = rg.getRow() + 1, n = rg.getNumRows() - 1;
+  if (n < 1) return;
+
+  const testa = sh.getRange("B2:G2").getValues()[0];
+  const tratta = String(testa[5] || "").trim();
+  const pezzi = [String(testa[0] instanceof Date ? testa[0].getTime() : testa[0]),
+                 String(testa[2] instanceof Date ? testa[2].getTime() : testa[2]), tratta];
+  sh.getRange(r1, 2, n, 1).getValues().forEach(function (r) {
+    pezzi.push(r[0] instanceof Date ? String(r[0].getTime()) : "");
+  });
+  if (tratta !== "" && tratta !== "Tutte") {
+    sh.getRange(r1, 6, n, 1).getValues().forEach(function (r) { pezzi.push(String(r[0])); });
+  }
+  const firma = Utilities.base64Encode(
+    Utilities.computeDigest(Utilities.DigestAlgorithm.MD5, pezzi.join("|")));
+
+  const prop = PropertiesService.getDocumentProperties();
+  if (prop.getProperty("SM_FILTRO_FIRMA") === firma) return;   // niente di nuovo
+  smApplicaFiltri_(sh);
+  SpreadsheetApp.flush();
+  prop.setProperty("SM_FILTRO_FIRMA", firma);
+}
+
+// Installa (una volta sola) il controllo automatico del filtro, ogni minuto
+function smInstallaTriggerFiltroAuto_() {
+  const gia = ScriptApp.getProjectTriggers().some(t => t.getHandlerFunction() === "SM_FILTRO_AUTO");
+  if (!gia) ScriptApp.newTrigger("SM_FILTRO_AUTO").timeBased().everyMinutes(1).create();
+}
+
+// Menu: accende il controllo automatico e rimette subito a posto il filtro
+function ATTIVA_FILTRO_AUTO() {
+  smInstallaTriggerFiltroAuto_();
+  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(SM_FOGLIO_REGISTRO);
+  if (sh) { smApplicaFiltri_(sh); SpreadsheetApp.flush(); }
+  SpreadsheetApp.getUi().alert("Fatto.\n\nDa adesso il registro del mese si rimette a posto da solo " +
+    "entro un minuto quando arrivano viaggi nuovi.");
 }
 
 // Applica all'ELENCO dei viaggi il periodo Dal/al e la tratta scelta.
