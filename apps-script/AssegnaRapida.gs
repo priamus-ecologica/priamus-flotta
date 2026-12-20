@@ -79,6 +79,14 @@ function onOpen() {
     .addItem("Attiva scarico serale (20:45)", "GPS_ATTIVA")
     .addItem("Disattiva scarico serale", "GPS_DISATTIVA");
 
+  const telegram = ui.createMenu("📨 Telegram")
+    .addItem("Invia il programma di un giorno…", "TELEGRAM_INVIA")
+    .addSeparator()
+    .addItem("1. Inserisci il token del bot", "TELEGRAM_BOT")
+    .addItem("2. Scegli chi lo riceve", "TELEGRAM_DESTINATARIO")
+    .addItem("3. Attiva l'invio automatico", "TELEGRAM_ATTIVA")
+    .addItem("Disattiva l'invio automatico", "TELEGRAM_DISATTIVA");
+
   ui.createMenu("🚛 Priamus")
     .addItem("➕ Carico extra (sul viaggio selezionato)", "CARICO_EXTRA")
     .addSeparator()
@@ -87,6 +95,7 @@ function onOpen() {
     .addSubMenu(schede)
     .addSubMenu(mail)
     .addSubMenu(gps)
+    .addSubMenu(telegram)
     .addToUi();
 }
 

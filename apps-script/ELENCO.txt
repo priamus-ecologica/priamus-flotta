@@ -11,3 +11,4 @@ estensioni.gs
 RiepilogoSerale.gs
 CaricoExtra.gs
 GuardOne.gs
+Telegram.gs
