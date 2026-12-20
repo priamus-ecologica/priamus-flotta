@@ -194,7 +194,7 @@ function tgProgramma_(giorno) {
   }
 
   const sh = ss.getSheetByName("REGISTRO_VIAGGI");
-  const ultima = sh.getLastRow();
+  const ultima = tgUltimaRiga_(sh);
   const da = Math.max(2, ultima - TG_RIGHE + 1);
   const righe = ultima >= 2 ? sh.getRange(da, 1, ultima - da + 1, 19).getValues() : [];
   return tgTesto_(giorno, righe, camion, rimorchi);
@@ -326,6 +326,21 @@ function tgRigaSegnale_(crea) {
     " minuti il programma di quel giorno parte su Telegram e la cella si svuota"]]);
   p.getRange(riga, 2).setNumberFormat("@");
   return riga;
+}
+
+/**
+ * Ultima riga con un viaggio (colonna A piena). getLastRow() non va bene: le colonne
+ * dei ricavi hanno formule ARRAYFORMULA che arrivano fino in fondo al foglio, e
+ * getLastRow() conta anche quelle righe vuote.
+ */
+function tgUltimaRiga_(sh) {
+  const n = sh.getLastRow();
+  if (n < 2) return n;
+  const id = sh.getRange(1, 1, n, 1).getValues();
+  for (let i = id.length - 1; i >= 0; i--) {
+    if (String(id[i][0]).trim() !== "") return i + 1;
+  }
+  return 0;
 }
 
 function tgTogliTrigger_() {
