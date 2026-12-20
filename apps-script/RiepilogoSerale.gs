@@ -46,7 +46,7 @@ function RIEPILOGO_SERALE() {
   }
 
   const sh = ss.getSheetByName("REGISTRO_VIAGGI");
-  const ultima = sh.getLastRow();
+  const ultima = tgUltimaRiga_(sh);   // (in Telegram.gs) ultima riga con un viaggio: getLastRow() contava le righe vuote delle formule
   const da = Math.max(2, ultima - RS_RIGHE + 1);
   const righe = ultima >= 2 ? sh.getRange(da, 1, ultima - da + 1, 20).getValues() : [];
 
