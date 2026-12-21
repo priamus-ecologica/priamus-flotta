@@ -123,6 +123,11 @@ table.mvt { border-collapse: collapse; width: 100%; font-size: 12.5px; }
 .mvt td.ric-base, .mvt tr.ed td.ric-base { background: #fde047; }
 .ric-base input, .ric-base select { background: #fef9c3; border-color: #ca8a04; }
 .grp.ric-base { background: #fef08a; border-radius: 8px; padding: 6px 8px; }
+/* il dato del ricavo manca: il ricavo da tariffa e' zero */
+.mvt td.ric-manca, .mvt tr.ed td.ric-manca { background: #fca5a5; }
+.ric-manca input, .ric-manca select { background: #fee2e2; border-color: #dc2626; }
+.grp.ric-manca { background: #fecaca; border-radius: 8px; padding: 6px 8px; }
+.grp.ric-manca label::after { content: " — manca: ricavo a zero"; color: #b91c1c; font-weight: 700; }
 .mvt tr.r:hover .mvt-mod { color: var(--orange); font-weight: 700; }
 .mvt-avviso { position: absolute; left: 7px; bottom: 1px; color: #dc2626; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
 .mvt td.rel { position: relative; }
@@ -1555,19 +1560,37 @@ function baseRicMV(tratta, ricMan) {
   if (Number(ricMan) > 0) s.ricMan = 1;
   return s;
 }
-// attributi per la cella/campo: classe gialla se e' il dato del ricavo + riferimenti per aggiornarla al volo
-function attrRB(id, k, s, altre) {
-  const c = [altre || "", s[k] ? "ric-base" : ""].join(" ").trim();
-  return (c ? " class='" + c + "'" : "") + " data-rbid='" + id + "' data-rb='" + k + "'";
+// il dato del ricavo manca (viaggio completato senza tonnellate/ore, o numero viaggi a 0): ricavo da tariffa a zero
+function mancaMV(k, val, stato) {
+  if (k === "nViaggi") return val !== "" && val != null && Number(val) <= 0;
+  if (k === "ton" || k === "ore") return stato === "Completato" && !(Number(val) > 0);
+  return false;
+}
+// attributi per la cella/campo: gialla se e' il dato del ricavo, rossa se manca + riferimenti per aggiornarla al volo
+function attrRB(id, k, s, altre, manca) {
+  if (manca === undefined) manca = !!(s._m && s._m[k]);
+  const cl = s[k] ? (manca ? "ric-manca" : "ric-base") : "";
+  const c = [altre || "", cl].join(" ").trim();
+  return (c ? " class='" + c + "'" : "") + (s[k] && manca ? " title='Manca: il ricavo da tariffa è zero'" : "") +
+    " data-rbid='" + id + "' data-rb='" + k + "'";
 }
 function aggiornaBaseMV(id) {
   const tr = $("mv-tratta-" + id), rm = $("mv-ricMan-" + id);
   if (!tr) return;
   const s = baseRicMV(tr.value, rm ? rm.value : "");
-  document.querySelectorAll("[data-rbid='" + id + "']").forEach(e => e.classList.toggle("ric-base", !!s[e.dataset.rb]));
+  const val = k => {
+    if (k === "ore") { const oh = $("mv-oreh-" + id), om = $("mv-orem-" + id); if (!oh) return ""; return (oh.value === "" && om.value === "") ? "" : Number(oh.value || 0) + Number(om.value || 0) / 60; }
+    const e = $("mv-" + k + "-" + id); return e ? e.value : "";
+  };
+  const st = $("mv-stato-" + id), stato = st ? st.value : "";
+  document.querySelectorAll("[data-rbid='" + id + "']").forEach(e => {
+    const k = e.dataset.rb, m = !!s[k] && mancaMV(k, val(k), stato);
+    e.classList.toggle("ric-base", !!s[k] && !m);
+    e.classList.toggle("ric-manca", m);
+  });
 }
-function campoRB(id, k, s, etichetta, html, nota) {
-  return "<div" + attrRB(id, k, s, "grp") + "><label>" + etichetta + "</label>" + html + (nota ? "<div class='hint'>" + nota + "</div>" : "") + "</div>";
+function campoRB(id, k, s, etichetta, html, nota, manca) {
+  return "<div" + attrRB(id, k, s, "grp", manca) + "><label>" + etichetta + "</label>" + html + (nota ? "<div class='hint'>" + nota + "</div>" : "") + "</div>";
 }
 
 function campoMV(etichetta, html, nota) {
@@ -1586,7 +1609,7 @@ function moduloMV(v) {
     ? "<option value=\"" + escH(val) + "\" selected>" + escH(val) + " (non in elenco)</option>" : "";
   const h = Math.floor(Number(v.ore) || 0), m = Math.round(((Number(v.ore) || 0) - h) * 60);
   const sez = t => "<div style='font-size:11px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 6px'>" + t + "</div>";
-  const rb = baseRicMV(v.tratta, v.ricMan);
+  const rb = baseRicMV(v.tratta, v.ricMan); rb._m = { nViaggi: mancaMV("nViaggi", v.nViaggi, v.stato), ton: mancaMV("ton", v.ton, v.stato), ore: mancaMV("ore", v.ore, v.stato) };
 
   return "<div style='padding:0 12px 12px;border-top:1px dashed var(--border)'>" +
     sez("1 · Viaggio") +
@@ -1604,7 +1627,7 @@ function moduloMV(v) {
     "<div id='mv-kmcalc-" + id + "' class='hint' style='margin:-6px 0 10px'></div>" +
 
     sez("3 · Lavoro") +
-    "<div class='hint' style='margin:-2px 0 8px'>In <b style='background:#fde047;padding:0 4px;border-radius:3px'>giallo</b> il dato che forma il ricavo.</div>" +
+    "<div class='hint' style='margin:-2px 0 8px'>In <b style='background:#fde047;padding:0 4px;border-radius:3px'>giallo</b> il dato che forma il ricavo; in <b style='background:#fca5a5;padding:0 4px;border-radius:3px'>rosso</b> se manca e il ricavo è zero.</div>" +
     campoRB(id, "nViaggi", rb, "Numero viaggi", inp("nViaggi", "number", v.nViaggi, "inputmode='numeric' min='1' step='1'")) +
     campoRB(id, "ton", rb, "Tonnellate", inp("ton", "number", v.ton, "inputmode='decimal' step='0.01'"), "<span id='mv-tonhint-" + id + "'>In tonnellate (es. 27,4), non in kg.</span>") +
     campoRB(id, "ore", rb, "Ore di lavoro",
@@ -1815,7 +1838,7 @@ function rigaVistaMV(v) {
   const col = { "Completato": "#16a34a", "In Corso": "#0284c7", "Assegnato": "#ea580c" };
   const n = x => (x === "" || x == null) ? "" : Number(x).toLocaleString("it-IT");
   let h = "";
-    const rb = baseRicMV(v.tratta, v.ricMan);
+    const rb = baseRicMV(v.tratta, v.ricMan); rb._m = { nViaggi: mancaMV("nViaggi", v.nViaggi, v.stato), ton: mancaMV("ton", v.ton, v.stato), ore: mancaMV("ore", v.ore, v.stato) };
     const ore = v.ore === "" ? "" : (Math.floor(v.ore) + ":" + String(Math.round((v.ore - Math.floor(v.ore)) * 60)).padStart(2, "0"));
     h += "<tr class='r" + (v.id === MV_CONTESTO ? " target" : "") + "' id='mvr-" + v.id + "' onclick=\"apriViaggioMV('" + v.id + "')\" title='Clicca per modificare'>" +
       "<td>" + dataIt(v.data) + "</td>" +
@@ -1848,7 +1871,7 @@ function rigaEditMV(v) {
     ? "<option value=\"" + escH(val) + "\" selected>" + escH(val) + " (non in elenco)</option>" : "";
   const vuota = "<option value=''>—</option>";
   const hh = Math.floor(Number(v.ore) || 0), mm = Math.round(((Number(v.ore) || 0) - hh) * 60);
-  const rb = baseRicMV(v.tratta, v.ricMan);
+  const rb = baseRicMV(v.tratta, v.ricMan); rb._m = { nViaggi: mancaMV("nViaggi", v.nViaggi, v.stato), ton: mancaMV("ton", v.ton, v.stato), ore: mancaMV("ore", v.ore, v.stato) };
   return "<tr class='ed' id='mvr-" + id + "'>" +
     "<td>" + inp("data", "date", v.data, 135) + "</td>" +
     "<td>" + sel("stato", vuota + STATI_MV.map(s => "<option" + (s === v.stato ? " selected" : "") + ">" + s + "</option>").join(""), 115) + "</td>" +
