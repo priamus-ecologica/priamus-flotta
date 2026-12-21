@@ -1569,9 +1569,7 @@ function moduloMV(v) {
     campoMV("Camion", sel("targa", "<option value=''>— scegli —</option>" + extraOpt(v.targa, DATI.mezzi) + opzioni(DATI.mezzi, v.targa))) +
     campoMV("Rimorchio", sel("rimorchio", extraOpt(v.rimorchio, DATI.rimorchi) + conVuoto(DATI.rimorchi, v.rimorchio, "— nessuno —"))) +
 
-    sez("2 · Orari e chilometri") +
-    "<div style='display:flex;gap:8px'><div style='flex:1;min-width:0'>" + campoMV("Ora inizio", inp("oraInizio", "text", v.oraInizio, "placeholder='06:30' inputmode='numeric'")) + "</div>" +
-      "<div style='flex:1;min-width:0'>" + campoMV("Ora fine", inp("oraFine", "text", v.oraFine, "placeholder='17:30' inputmode='numeric'")) + "</div></div>" +
+    sez("2 · Chilometri") +
     "<div style='display:flex;gap:8px'><div style='flex:1;min-width:0'>" + campoMV("KM partenza", inp("kmP", "number", v.kmP, "inputmode='decimal' step='0.1'")) + "</div>" +
       "<div style='flex:1;min-width:0'>" + campoMV("KM arrivo", inp("kmA", "number", v.kmA, "inputmode='decimal' step='0.1'")) + "</div></div>" +
     "<div id='mv-kmcalc-" + id + "' class='hint' style='margin:-6px 0 10px'></div>" +
@@ -1624,7 +1622,7 @@ function cambiMV(id) {
     const vecchio = v[k] == null ? "" : v[k];
     if (String(nuovo) !== String(vecchio)) { dopo[k] = nuovo; prima[k] = vecchio; }
   };
-  ["data", "stato", "tratta", "autista", "targa", "rimorchio", "oraInizio", "oraFine", "nota", "notaAut"].forEach(k => conf(k, leggi(k)));
+  ["data", "stato", "tratta", "autista", "targa", "rimorchio", "nota", "notaAut"].forEach(k => conf(k, leggi(k)));
   ["kmP", "kmA", "nViaggi", "ton", "ricMan"].forEach(k => conf(k, num(leggi(k))));
   const oh = $("mv-oreh-" + id).value, om = $("mv-orem-" + id).value;
   conf("ore", (oh === "" && om === "") ? "" : Math.round((Number(oh || 0) + Number(om || 0) / 60) * 100) / 100);
@@ -1765,7 +1763,7 @@ window.addEventListener("resize", () => {
 
 const MV_COLONNE = [
   ["Data", ""], ["Stato", ""], ["Tratta", ""], ["Autista", ""], ["Camion", ""], ["Rimorchio", ""],
-  ["Inizio", ""], ["Fine", ""], ["KM part.", "num"], ["KM arr.", "num"], ["Km", "num"], ["N. viaggi", "num"],
+  ["KM part.", "num"], ["KM arr.", "num"], ["Km", "num"], ["N. viaggi", "num"],
   ["Tonn.", "num"], ["Ore", "num"], ["Da tariffa", "num"], ["Ric. manuale", "num"], ["Totale", "num"],
   ["Nota ufficio", ""], ["Nota autista", ""], ["Foto", ""], ["", ""]
 ];
@@ -1794,7 +1792,6 @@ function rigaVistaMV(v) {
       "<td>" + escH(v.autista) + "</td>" +
       "<td>" + escH(v.nomeCamion) + (v.nomeCamion !== v.targa ? " <span class='mvt-sub'>" + escH(v.targa) + "</span>" : "") + "</td>" +
       "<td>" + escH(v.rimorchio) + "</td>" +
-      "<td>" + escH(v.oraInizio) + "</td><td>" + escH(v.oraFine) + "</td>" +
       "<td class='num'" + stileEvidMV(v.id, "kmP") + ">" + n(v.kmP) + "</td><td class='num'" + stileEvidMV(v.id, "kmA") + ">" + n(v.kmA) + "</td>" +
       "<td class='num'" + stileEvidMV(v.id, "km") + "><b" + ((v.km != null && (v.km < 0 || v.km > 900)) ? " style='color:#dc2626'" : "") + ">" + n(v.km) + "</b></td>" +
       "<td class='num'>" + n(v.nViaggi) + "</td>" +
@@ -1826,8 +1823,6 @@ function rigaEditMV(v) {
     "<td>" + sel("autista", vuota + extraOpt(v.autista, DATI.autisti) + opzioni(DATI.autisti, v.autista), 170) + "</td>" +
     "<td>" + sel("targa", vuota + extraOpt(v.targa, DATI.mezzi) + opzioni(DATI.mezzi, v.targa), 150) + "</td>" +
     "<td>" + sel("rimorchio", "<option value=''>— nessuno —</option>" + extraOpt(v.rimorchio, DATI.rimorchi) + opzioni(DATI.rimorchi, v.rimorchio), 110) + "</td>" +
-    "<td>" + inp("oraInizio", "text", v.oraInizio, 62, "placeholder='06:30'") + "</td>" +
-    "<td>" + inp("oraFine", "text", v.oraFine, 62, "placeholder='17:30'") + "</td>" +
     "<td>" + inp("kmP", "number", v.kmP, 95, "step='0.1'") + "</td>" +
     "<td>" + inp("kmA", "number", v.kmA, 95, "step='0.1'") + "</td>" +
     "<td class='num'" + stileEvidMV(id, "km") + "><span id='mv-kmcalc-" + id + "'></span></td>" +
