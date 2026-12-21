@@ -208,6 +208,7 @@ async function azElenchi() {
     mezzi: Object.keys(b.mezzi).map(t => ({ targa: t, label: b.mezzi[t] })),
     rimorchi: Object.keys(b.rimorchi).map(t => ({ targa: t, label: b.rimorchi[t] })),
     regole: b.regole,
+    tariffe: b.tariffe,
     ultimeDestinazioni
   };
 }

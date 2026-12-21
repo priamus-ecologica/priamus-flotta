@@ -119,6 +119,10 @@ table.mvt { border-collapse: collapse; width: 100%; font-size: 12.5px; }
 .mvt-nota { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
 .mvt-stato { font-weight: 700; font-size: 11.5px; }
 .mvt-mod { color: var(--light); font-size: 11px; }
+/* dato che forma il ricavo (in base alla tariffa della tratta) */
+.mvt td.ric-base, .mvt tr.ed td.ric-base { background: #fde047; }
+.ric-base input, .ric-base select { background: #fef9c3; border-color: #ca8a04; }
+.grp.ric-base { background: #fef08a; border-radius: 8px; padding: 6px 8px; }
 .mvt tr.r:hover .mvt-mod { color: var(--orange); font-weight: 700; }
 .mvt-avviso { position: absolute; left: 7px; bottom: 1px; color: #dc2626; font-size: 9.5px; font-weight: 700; white-space: nowrap; }
 .mvt td.rel { position: relative; }
@@ -1542,6 +1546,30 @@ function avvisoMV(testo, tipo) {
   avvisoMV._t = setTimeout(() => { t.className = "mv-avviso nascosto"; }, tipo === "err" ? 7000 : 3500);
 }
 
+// quale dato forma il ricavo: tonnellate, ore o numero viaggi secondo la tariffa della tratta; il ricavo manuale se c'e'
+function baseRicMV(tratta, ricMan) {
+  const t = (DATI.tariffe || {})[tratta] || {}, s = {};
+  if (t.ton > 0) s.ton = 1;
+  if (t.ore > 0 || t.ore4 > 0) s.ore = 1;
+  if (t.viaggio > 0) s.nViaggi = 1;
+  if (Number(ricMan) > 0) s.ricMan = 1;
+  return s;
+}
+// attributi per la cella/campo: classe gialla se e' il dato del ricavo + riferimenti per aggiornarla al volo
+function attrRB(id, k, s, altre) {
+  const c = [altre || "", s[k] ? "ric-base" : ""].join(" ").trim();
+  return (c ? " class='" + c + "'" : "") + " data-rbid='" + id + "' data-rb='" + k + "'";
+}
+function aggiornaBaseMV(id) {
+  const tr = $("mv-tratta-" + id), rm = $("mv-ricMan-" + id);
+  if (!tr) return;
+  const s = baseRicMV(tr.value, rm ? rm.value : "");
+  document.querySelectorAll("[data-rbid='" + id + "']").forEach(e => e.classList.toggle("ric-base", !!s[e.dataset.rb]));
+}
+function campoRB(id, k, s, etichetta, html, nota) {
+  return "<div" + attrRB(id, k, s, "grp") + "><label>" + etichetta + "</label>" + html + (nota ? "<div class='hint'>" + nota + "</div>" : "") + "</div>";
+}
+
 function campoMV(etichetta, html, nota) {
   return "<div class='grp'><label>" + etichetta + "</label>" + html + (nota ? "<div class='hint'>" + nota + "</div>" : "") + "</div>";
 }
@@ -1558,6 +1586,7 @@ function moduloMV(v) {
     ? "<option value=\"" + escH(val) + "\" selected>" + escH(val) + " (non in elenco)</option>" : "";
   const h = Math.floor(Number(v.ore) || 0), m = Math.round(((Number(v.ore) || 0) - h) * 60);
   const sez = t => "<div style='font-size:11px;font-weight:700;color:var(--orange);text-transform:uppercase;letter-spacing:.5px;margin:16px 0 6px'>" + t + "</div>";
+  const rb = baseRicMV(v.tratta, v.ricMan);
 
   return "<div style='padding:0 12px 12px;border-top:1px dashed var(--border)'>" +
     sez("1 · Viaggio") +
@@ -1575,9 +1604,10 @@ function moduloMV(v) {
     "<div id='mv-kmcalc-" + id + "' class='hint' style='margin:-6px 0 10px'></div>" +
 
     sez("3 · Lavoro") +
-    campoMV("Numero viaggi", inp("nViaggi", "number", v.nViaggi, "inputmode='numeric' min='1' step='1'")) +
-    campoMV("Tonnellate", inp("ton", "number", v.ton, "inputmode='decimal' step='0.01'"), "<span id='mv-tonhint-" + id + "'>In tonnellate (es. 27,4), non in kg.</span>") +
-    campoMV("Ore di lavoro",
+    "<div class='hint' style='margin:-2px 0 8px'>In <b style='background:#fde047;padding:0 4px;border-radius:3px'>giallo</b> il dato che forma il ricavo.</div>" +
+    campoRB(id, "nViaggi", rb, "Numero viaggi", inp("nViaggi", "number", v.nViaggi, "inputmode='numeric' min='1' step='1'")) +
+    campoRB(id, "ton", rb, "Tonnellate", inp("ton", "number", v.ton, "inputmode='decimal' step='0.01'"), "<span id='mv-tonhint-" + id + "'>In tonnellate (es. 27,4), non in kg.</span>") +
+    campoRB(id, "ore", rb, "Ore di lavoro",
       "<div style='display:flex;gap:8px'><select id='mv-oreh-" + id + "' style='flex:1' onchange=\"segnaMV('" + id + "')\">" + opzioniOreSel(v.ore === "" ? "" : h) + "</select>" +
       "<select id='mv-orem-" + id + "' style='flex:1' onchange=\"segnaMV('" + id + "')\">" + opzioniMinSel(v.ore === "" ? "" : m) + "</select></div>") +
 
@@ -1585,7 +1615,7 @@ function moduloMV(v) {
     "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px'>" +
       "<div style='background:#f8fafc;border-radius:8px;padding:9px'><div class='hint' style='margin:0'>Da tariffa</div><b>" + euro(v.ricavoTariffa) + "</b></div>" +
       "<div style='background:#f8fafc;border-radius:8px;padding:9px'><div class='hint' style='margin:0'>Totale attuale</div><b>" + euro(v.ricavoTotale) + "</b></div></div>" +
-    campoMV("Ricavo manuale (€)", inp("ricMan", "number", v.ricMan, "inputmode='decimal' step='0.01'"),
+    campoRB(id, "ricMan", rb, "Ricavo manuale (€)", inp("ricMan", "number", v.ricMan, "inputmode='decimal' step='0.01'"),
       "Si SOMMA al ricavo da tariffa. Se è un carico per un altro cliente (es. tonnellate Saline) usa invece ➕ Carico extra, così il ricavo va al cliente giusto.") +
 
     sez("5 · Note") +
@@ -1652,6 +1682,7 @@ function aggiornaKmMV(id) {
 
 function segnaMV(id) {
   aggiornaKmMV(id);
+  aggiornaBaseMV(id);
   const n = Object.keys(cambiMV(id).dopo).length;
   const b = $("mv-salva-" + id);
   b.disabled = !n; b.style.opacity = n ? "1" : ".45";
@@ -1784,6 +1815,7 @@ function rigaVistaMV(v) {
   const col = { "Completato": "#16a34a", "In Corso": "#0284c7", "Assegnato": "#ea580c" };
   const n = x => (x === "" || x == null) ? "" : Number(x).toLocaleString("it-IT");
   let h = "";
+    const rb = baseRicMV(v.tratta, v.ricMan);
     const ore = v.ore === "" ? "" : (Math.floor(v.ore) + ":" + String(Math.round((v.ore - Math.floor(v.ore)) * 60)).padStart(2, "0"));
     h += "<tr class='r" + (v.id === MV_CONTESTO ? " target" : "") + "' id='mvr-" + v.id + "' onclick=\"apriViaggioMV('" + v.id + "')\" title='Clicca per modificare'>" +
       "<td>" + dataIt(v.data) + "</td>" +
@@ -1794,11 +1826,11 @@ function rigaVistaMV(v) {
       "<td>" + escH(v.rimorchio) + "</td>" +
       "<td class='num'" + stileEvidMV(v.id, "kmP") + ">" + n(v.kmP) + "</td><td class='num'" + stileEvidMV(v.id, "kmA") + ">" + n(v.kmA) + "</td>" +
       "<td class='num'" + stileEvidMV(v.id, "km") + "><b" + ((v.km != null && (v.km < 0 || v.km > 900)) ? " style='color:#dc2626'" : "") + ">" + n(v.km) + "</b></td>" +
-      "<td class='num'>" + n(v.nViaggi) + "</td>" +
-      "<td class='num'" + (Number(v.ton) > 1000 ? " style='color:#dc2626' title='Sembrano kg'" : "") + ">" + n(v.ton) + "</td>" +
-      "<td class='num'>" + ore + "</td>" +
+      "<td" + attrRB(v.id, "nViaggi", rb, "num") + ">" + n(v.nViaggi) + "</td>" +
+      "<td" + attrRB(v.id, "ton", rb, "num") + (Number(v.ton) > 1000 ? " style='color:#dc2626' title='Sembrano kg'" : "") + ">" + n(v.ton) + "</td>" +
+      "<td" + attrRB(v.id, "ore", rb, "num") + ">" + ore + "</td>" +
       "<td class='num'>" + euro(v.ricavoTariffa) + "</td>" +
-      "<td class='num'>" + (v.ricMan === "" ? "" : euro(v.ricMan)) + "</td>" +
+      "<td" + attrRB(v.id, "ricMan", rb, "num") + ">" + (v.ricMan === "" ? "" : euro(v.ricMan)) + "</td>" +
       "<td class='num'><b>" + euro(v.ricavoTotale) + "</b></td>" +
       "<td class='mvt-nota'>" + escH(v.nota) + "</td><td class='mvt-nota'>" + escH(v.notaAut) + "</td>" +
       "<td>" + v.foto.map((u, i) => "<a href='" + escH(u) + "' target='_blank' rel='noopener' onclick='event.stopPropagation()'>📄" + (v.foto.length > 1 ? i + 1 : "") + "</a>").join(" ") + "</td>" +
@@ -1816,6 +1848,7 @@ function rigaEditMV(v) {
     ? "<option value=\"" + escH(val) + "\" selected>" + escH(val) + " (non in elenco)</option>" : "";
   const vuota = "<option value=''>—</option>";
   const hh = Math.floor(Number(v.ore) || 0), mm = Math.round(((Number(v.ore) || 0) - hh) * 60);
+  const rb = baseRicMV(v.tratta, v.ricMan);
   return "<tr class='ed' id='mvr-" + id + "'>" +
     "<td>" + inp("data", "date", v.data, 135) + "</td>" +
     "<td>" + sel("stato", vuota + STATI_MV.map(s => "<option" + (s === v.stato ? " selected" : "") + ">" + s + "</option>").join(""), 115) + "</td>" +
@@ -1826,12 +1859,12 @@ function rigaEditMV(v) {
     "<td>" + inp("kmP", "number", v.kmP, 95, "step='0.1'") + "</td>" +
     "<td>" + inp("kmA", "number", v.kmA, 95, "step='0.1'") + "</td>" +
     "<td class='num'" + stileEvidMV(id, "km") + "><span id='mv-kmcalc-" + id + "'></span></td>" +
-    "<td>" + inp("nViaggi", "number", v.nViaggi, 55, "min='1' step='1'") + "</td>" +
-    "<td class='rel'>" + inp("ton", "number", v.ton, 75, "step='0.01'") + "<div id='mv-tonhint-" + id + "' class='mvt-avviso'></div></td>" +
-    "<td style='white-space:nowrap'><select id='mv-oreh-" + id + "' style='width:62px' onchange=\"segnaMV('" + id + "')\">" + opzioniOreSel(v.ore === "" ? "" : hh) + "</select>" +
+    "<td" + attrRB(id, "nViaggi", rb) + ">" + inp("nViaggi", "number", v.nViaggi, 55, "min='1' step='1'") + "</td>" +
+    "<td" + attrRB(id, "ton", rb, "rel") + ">" + inp("ton", "number", v.ton, 75, "step='0.01'") + "<div id='mv-tonhint-" + id + "' class='mvt-avviso'></div></td>" +
+    "<td" + attrRB(id, "ore", rb) + " style='white-space:nowrap'><select id='mv-oreh-" + id + "' style='width:62px' onchange=\"segnaMV('" + id + "')\">" + opzioniOreSel(v.ore === "" ? "" : hh) + "</select>" +
       " <select id='mv-orem-" + id + "' style='width:62px' onchange=\"segnaMV('" + id + "')\">" + opzioniMinSel(v.ore === "" ? "" : mm) + "</select></td>" +
     "<td class='num'>" + euro(v.ricavoTariffa) + "</td>" +
-    "<td>" + inp("ricMan", "number", v.ricMan, 85, "step='0.01' title='Si somma al ricavo da tariffa'") + "</td>" +
+    "<td" + attrRB(id, "ricMan", rb) + ">" + inp("ricMan", "number", v.ricMan, 85, "step='0.01' title='Si somma al ricavo da tariffa'") + "</td>" +
     "<td class='num'><b>" + euro(v.ricavoTotale) + "</b></td>" +
     "<td>" + inp("nota", "text", v.nota, 170) + "</td>" +
     "<td>" + inp("notaAut", "text", v.notaAut, 170) + "</td>" +
