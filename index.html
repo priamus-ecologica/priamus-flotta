@@ -16,7 +16,7 @@
 <style>
 :root {
   --blue: #0b192c;
-  --orange: #ff7800;
+  --orange: #0f6e84;
   --bg: #f0f4f8;
   --card: #ffffff;
   --text: #1e293b;
@@ -47,7 +47,7 @@ select, input {
   font-size: 16px; background: #f8fafc; font-family: inherit; color: var(--text);
 }
 select:focus, input:focus { border-color: var(--orange); outline: none; background: #fff;
-  box-shadow: 0 0 0 3px rgba(255,120,0,.15); }
+  box-shadow: 0 0 0 3px rgba(15,110,132,.15); }
 .btn {
   width: 100%; padding: 15px; background: var(--blue); color: #fff; border: none;
   border-radius: 8px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 12px;
@@ -68,7 +68,7 @@ select:focus, input:focus { border-color: var(--orange); outline: none; backgrou
 .viaggio.corso { border-left-color: var(--orange); }
 .badge { display: inline-block; padding: 5px 9px; border-radius: 6px; font-size: 11px;
   font-weight: 700; text-transform: uppercase; float: right; }
-.b-ass { background: #fff7ed; color: #ea580c; border: 1px solid #ffedd5; }
+.b-ass { background: #f1ebfc; color: #6d3fc0; border: 1px solid #ddd0f5; }
 .b-cor { background: #f0f9ff; color: #0284c7; border: 1px solid #e0f2fe; }
 .msg { margin-top: 16px; padding: 13px; border-radius: 8px; text-align: center;
   font-weight: 600; font-size: 14px; }
@@ -79,8 +79,8 @@ select:focus, input:focus { border-color: var(--orange); outline: none; backgrou
 .tab.on { color: var(--orange); border-bottom-color: var(--orange); }
 .preview { margin-top: 9px; padding: 11px; background: #f1f5f9; border-radius: 8px;
   border: 1px dashed #cbd5e1; font-size: 13px; font-weight: 600; line-height: 1.6; }
-.nota { font-size: 13px; margin: 9px 0; padding: 10px; background: #fff7ed;
-  border-left: 3px solid var(--orange); border-radius: 6px; color: #7c2d12; }
+.nota { font-size: 13px; margin: 9px 0; padding: 10px; background: #e6f3f5;
+  border-left: 3px solid var(--orange); border-radius: 6px; color: #0b4a59; }
 hr { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
 .hint { font-size: 12px; color: var(--light); margin-top: 5px; }
 .btn-indietro { position: sticky; top: 8px; z-index: 5; display: inline-flex; align-items: center; gap: 6px;
@@ -94,15 +94,14 @@ hr { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
 .mv-avviso.ok { background: #15803d; color: #fff; opacity: 1; }
 .mv-avviso.err { background: #b91c1c; color: #fff; opacity: 1; }
 .mv-avviso.nascosto { opacity: 0; pointer-events: none; }
-.mv-contesto { background: #fff7ed; border: 1px solid #fed7aa; border-radius: 10px; padding: 10px 12px; font-size: 13px;
-  color: #7c2d12; margin-bottom: 10px; line-height: 1.45; }
+.mv-contesto { background: #e6f3f5; border: 1px solid #b9dbe2; border-radius: 10px; padding: 10px 12px; font-size: 13px;
+  color: #0b4a59; margin-bottom: 10px; line-height: 1.45; }
 .mv-contesto a { color: var(--orange); font-weight: 700; }
-.mvt tr.target td { background: #fff7ed; }
+.mvt tr.target td { background: #e6f3f5; }
 .mvt tr.target td:first-child { box-shadow: inset 4px 0 0 var(--orange); }
- cursor: pointer; transition: box-shadow .15s; }
+.ctrl-link { cursor: pointer; transition: box-shadow .15s; }
 .ctrl-link:hover { box-shadow: 0 4px 14px rgba(11,25,44,.12); }
 .ctrl-vai { color: var(--orange); font-weight: 700; margin-top: 3px; }
-#v-admin.largo { max-width: 1600px; }
 .mv-filtri { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 10px; }
 .mv-filtri .grp { min-width: 0; }
 .mvt-wrap { overflow: auto; max-height: 72vh; border: 1px solid var(--border); border-radius: 10px; }
@@ -112,8 +111,8 @@ table.mvt { border-collapse: collapse; width: 100%; font-size: 12.5px; }
 .mvt td { padding: 4px 7px; height: 46px; border-top: 1px solid var(--border); white-space: nowrap; vertical-align: middle; }
 .mvt .num { text-align: right; }
 .mvt tr.r { cursor: pointer; }
-.mvt tr.r:hover td { background: #fff7ed; }
-.mvt tr.ed td { background: #fffbeb; border-top: 2px solid var(--orange); border-bottom: 2px solid var(--orange); }
+.mvt tr.r:hover td { background: #e6f3f5; }
+.mvt tr.ed td { background: #eff5fd; border-top: 2px solid var(--orange); border-bottom: 2px solid var(--orange); }
 .mvt input, .mvt select { padding: 6px 7px; font-size: 13px; border-radius: 6px; }
 .mvt-sub { color: var(--light); font-size: 11px; }
 .mvt-nota { max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
@@ -135,12 +134,204 @@ table.mvt { border-collapse: collapse; width: 100%; font-size: 12.5px; }
 .mvt td:last-child, .mvt th:last-child { position: sticky; right: 0; background: #fff; z-index: 1;
   box-shadow: -6px 0 8px -6px rgba(11,25,44,.18); }
 .mvt th:first-child, .mvt th:last-child { background: #f1f5f9; z-index: 2; }
-.mvt tr.ed td:first-child, .mvt tr.ed td:last-child { background: #fffbeb; }
+.mvt tr.ed td:first-child, .mvt tr.ed td:last-child { background: #eff5fd; }
 .mvt-btn { padding: 8px 12px; border: none; border-radius: 7px; background: var(--blue); color: #fff; font-weight: 700;
   font-size: 12px; cursor: pointer; font-family: inherit; }
 .mvt-btn.ghost { background: #fff; color: var(--light); border: 1px solid var(--border); }
 #offline { position: fixed; top: 0; left: 0; right: 0; background: #b91c1c; color: #fff;
   text-align: center; padding: 7px; font-size: 13px; font-weight: 600; z-index: 500; }
+/* ============================================================
+   AREA ADMIN DA COMPUTER (body.desk): programma a tutto schermo.
+   Sotto i 900 px resta la vista da telefono di prima.
+   ============================================================ */
+body:not(.desk) .desk-only { display: none !important; }
+body.desk { padding: 0; overflow: hidden; background: #eef3f4; font-size: 13px; }
+body.desk .solo-tel { display: none !important; }
+body.desk #v-admin { position: fixed; inset: 0; max-width: none; margin: 0; padding: 0; border: 0; border-radius: 0; box-shadow: none;
+  background: #eef3f4; display: grid; grid-template: 60px minmax(0, 1fr) 28px / minmax(0, 1fr); font-variant-numeric: tabular-nums; }
+
+/* barra in alto */
+@media (min-width: 900px) {
+  :root { --orange: #0f6e84; --blue: #10242b; }
+  select:focus, input:focus { box-shadow: 0 0 0 3px rgba(15,110,132,.18); }
+}
+body.desk #d-top { display: flex; align-items: center; background: #fff; padding: 0 16px; gap: 18px; border-bottom: 1px solid #d3dee1; position: relative; z-index: 50; }
+#d-top .d-marchio img { display: block; width: 104px; height: 46px; object-fit: cover; }
+.d-nav { display: flex; gap: 2px; position: relative; }
+.d-nav button { position: relative; z-index: 1; background: none; border: 0; border-radius: 8px; color: #48606a; font: 600 13.5px 'Inter', sans-serif; padding: 10px 15px; cursor: pointer; white-space: nowrap; transition: color .2s; }
+.d-nav button:hover { color: var(--orange); }
+.d-nav button.on { color: #fff; }
+#d-cursore { position: absolute; top: 0; left: 0; height: 100%; border-radius: 8px; background: var(--orange); transition: transform .28s cubic-bezier(.3,.8,.3,1), width .28s cubic-bezier(.3,.8,.3,1); }
+.d-nav button:focus-visible, body.desk .btn:focus-visible, body.desk .mvt-btn:focus-visible, .chips button:focus-visible, .kpi button:focus-visible, .sett button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+.d-conta { display: inline-block; min-width: 20px; margin-left: 7px; padding: 1px 6px; border-radius: 9px; background: #d3222c; color: #fff; font-size: 11px; text-align: center; }
+.d-destra { margin-left: auto; display: flex; align-items: center; gap: 12px; }
+.d-destra .grp { display: flex; align-items: center; gap: 8px; margin: 0; }
+.d-esci { background: #fff; border: 1px solid #c3d0d4; border-radius: 7px; color: #48606a; font: 600 12.5px 'Inter', sans-serif; padding: 8px 14px; cursor: pointer; }
+.d-esci:hover { border-color: #d3222c; color: #d3222c; }
+.d-trova { position: relative; }
+body.desk #v-admin .d-trova input { width: 250px; border-radius: 7px; background: #f1f5f6; padding-right: 56px; }
+.d-trova kbd { position: absolute; right: 9px; top: 9px; font: 500 10.5px 'Inter', sans-serif; color: #6b8089; border: 1px solid #cbd8dc; border-radius: 4px; padding: 1px 5px; background: #fff; pointer-events: none; }
+#d-ris { position: absolute; top: 40px; right: 0; width: 340px; max-height: 420px; overflow: auto; background: #fff; border: 1px solid #c3d0d4; border-radius: 10px; box-shadow: 0 18px 44px rgba(16,36,43,.2); padding: 6px; }
+#d-ris:empty { display: none; }
+#d-ris button { display: flex; justify-content: space-between; gap: 10px; width: 100%; text-align: left; border: 0; background: none; border-radius: 6px; padding: 9px 10px; font: 600 13px 'Inter', sans-serif; color: var(--text); cursor: pointer; }
+#d-ris button span { font-weight: 500; color: #6b8089; font-size: 12px; }
+#d-ris button.on, #d-ris button:hover { background: #dff1f3; }
+
+/* barra di stato in basso */
+body.desk #d-stato { display: flex; align-items: center; gap: 18px; padding: 0 16px; background: #fff; border-top: 1px solid #cfd7e1; color: #52607a; font-size: 12px; white-space: nowrap; overflow: hidden; }
+#d-stato .sp { flex: 1; }
+.d-leg i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+/* campi e pulsanti compatti */
+body.desk #v-admin select, body.desk #v-admin input { height: 34px; padding: 6px 9px; font-size: 13px; border-radius: 5px; border-color: #c6cfdb; }
+body.desk #v-admin label { font-size: 11.5px; margin-bottom: 4px; text-transform: none; letter-spacing: 0; color: #52607a; }
+body.desk #d-top .d-destra label { margin: 0; white-space: nowrap; }
+body.desk #v-admin #mv-chi { width: 110px; border-radius: 7px; }
+body.desk #v-admin .grp { margin: 0; min-width: 0; }
+body.desk #v-admin .hint { font-size: 11.5px; margin-top: 3px; }
+body.desk #v-admin .btn { width: auto !important; flex: none !important; margin: 0 !important; padding: 8px 16px !important; font-size: 13px !important; border-radius: 5px; text-transform: none; letter-spacing: 0; white-space: nowrap; }
+body.desk #v-admin .btn.ghost { background: #fff; color: #334155; border: 1px solid #c6cfdb; padding: 7px 14px !important; }
+body.desk #v-admin .btn.ghost:hover { border-color: var(--orange); color: #0b5566; }
+body.desk #v-admin .btn.danger { background: #fff; padding: 7px 14px !important; }
+
+/* pagine */
+body.desk #p-ass, body.desk #p-dash, body.desk #p-res, body.desk #p-mod { min-height: 0; padding: 12px 16px; }
+body.desk #p-dash > div, body.desk #vista-anomalie { height: 100%; }
+body.desk #vista-giorno, body.desk #vista-flotta, body.desk #vista-anomalie, body.desk #p-mod { display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+body.desk .barra { flex: none; display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; background: #fff; border: 1px solid #d3dee1; border-radius: 10px; padding: 9px 12px; }
+body.desk .barra > div { margin: 0 !important; }
+body.desk .barra h1 { margin: 0; font-size: 16px; font-weight: 700; color: var(--blue); }
+body.desk .barra .sp { flex: 1; }
+body.desk #g-titolo { display: none; }
+body.desk #g-data { flex: none !important; width: 145px; }
+.kpi { display: flex; align-items: center; }
+.kpi div, .kpi button { padding: 2px 16px; border: 0; border-left: 1px solid #d3dee1; background: none; font: 500 12.5px 'Inter', sans-serif; color: #52607a; white-space: nowrap; }
+.kpi b { font-size: 18px; margin-right: 5px; color: var(--blue); vertical-align: -1px; }
+.kpi button { cursor: pointer; padding: 5px 14px; border-bottom: 2px solid transparent; }
+.kpi button:hover { background: #f1f5f9; }
+.kpi button.on { border-bottom-color: var(--orange); color: var(--text); font-weight: 700; }
+body.desk #v-admin .msg { position: fixed; left: 50%; bottom: 44px; transform: translateX(-50%); z-index: 900; margin: 0; padding: 11px 20px; border-radius: 6px; box-shadow: 0 8px 24px rgba(11,25,44,.25); max-width: 80vw; }
+
+/* riquadri e tabelle */
+body.desk .pan { background: #fff; border: 1px solid #d3dee1; border-radius: 10px; display: flex; flex-direction: column; min-height: 0; min-width: 0; overflow: hidden; }
+body.desk .pan > h2 { flex: none; text-align: left; font-size: 13.5px; margin: 0; padding: 10px 14px; border-bottom: 1px solid #d3dee1; display: flex; align-items: center; gap: 10px; }
+body.desk .pan > h2 span { font-weight: 500; color: #52607a; font-size: 12.5px; }
+body.desk .pan-sc { overflow: auto; min-height: 0; flex: 1; }
+body.desk #g-lista { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 10px; }
+body.desk #lista-flotta, body.desk #ctrl-lista, body.desk #mv-lista { flex: 1; min-height: 0; margin: 0 !important; display: flex; flex-direction: column; gap: 6px; }
+body.desk .mvt-wrap { max-height: none; flex: 1; min-height: 0; background: #fff; border-color: #d3dee1; border-radius: 10px; }
+body.desk table.mvt { font-size: 13px; }
+body.desk .mvt th { padding: 8px 9px; font-size: 11.5px; text-transform: none; letter-spacing: 0; color: #52607a; background: #f3f6f9; box-shadow: inset 0 -1px 0 #cfd7e1; }
+body.desk .mvt th[onclick] { cursor: pointer; }
+body.desk .mvt th[onclick]:hover { color: #0b5566; }
+body.desk .mvt td { height: 34px; padding: 3px 9px; border-top: 0; border-bottom: 1px solid #e8ecf1; }
+body.desk .mvt td:last-child, body.desk .mvt th:last-child { position: static; box-shadow: none; background: none; }
+body.desk .mvt th, body.desk .mvt th:last-child { position: sticky; right: auto; background: #f3f6f9; box-shadow: inset 0 -1px 0 #cfd7e1; }
+body.desk .mvt tr.r:hover td:not(.ric-base):not(.ric-manca) { background: #f5f8fb; }
+body.desk .mvt tr.sel td:not(.ric-base):not(.ric-manca), body.desk .mvt tr.sel:hover td:not(.ric-base):not(.ric-manca) { background: #dff1f3; }
+body.desk .mvt tr.sel td:first-child { box-shadow: inset 4px 0 0 var(--orange); }
+body.desk .mvt td.ric-base { background: #fde047 !important; }
+body.desk .mvt td.ric-manca { background: #fca5a5 !important; }
+body.desk .mvt tfoot td, body.desk .mvt tfoot td:last-child { position: sticky; right: auto; bottom: 0; z-index: 1; background: #f3f6f9; font-weight: 700; border-top: 1px solid #cfd7e1; border-bottom: 0; }
+body.desk .mvt tr.seg td { white-space: normal; height: auto; padding: 8px 9px; line-height: 1.4; }
+.mvt tr.cont td { border-top-color: transparent; }
+.st { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+.st-c { background: #dcfce7; color: #166534; } .st-i { background: #dbeefe; color: #075985; } .st-a { background: #ebe7fb; color: #4c3a9e; }
+.st-alta { background: #fee2e2; color: #991b1b; } .st-media { background: #e0ecfb; color: #1e4b86; } .st-bassa { background: #e2e8f0; color: #334155; }
+.vuoto { padding: 34px; text-align: center; color: #52607a; }
+.fermo { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 7px 14px; border-bottom: 1px solid #e8ecf1; }
+.fermo small { color: #52607a; font-size: 12px; text-align: right; } .fermo.lungo small { color: #b42318; font-weight: 600; }
+
+/* registro viaggi: filtri in riga */
+body.desk #p-mod > .sub { display: none; }
+body.desk .mv-filtri { display: flex; flex: 1; gap: 10px; align-items: flex-end; }
+body.desk .mv-filtri .grp { flex: 1 1 110px; }
+body.desk .mv-barra { align-items: flex-end; }
+body.desk .btn-indietro { position: static; margin: 0; align-self: flex-start; border-radius: 5px; box-shadow: none; }
+body.desk .btn-indietro.hidden { display: none; }
+body.desk .mv-contesto { margin: 0; }
+
+/* scheda di modifica in basso */
+.dock { flex: none; background: #fff; border: 1px solid #d3dee1; border-top: 3px solid var(--orange); border-radius: 10px; box-shadow: 0 -8px 26px rgba(16,36,43,.09); }
+body.desk .dock.hidden { display: none !important; }
+.dock-t { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid #e2e8f0; }
+.dock-t b { font-size: 14px; color: var(--blue); } .dock-t > span { color: #52607a; } .dock-t .sp { flex: 1; }
+.dock-c { display: grid; grid-template-columns: 2.6fr 1.3fr 1.7fr 1.3fr 1.9fr; max-height: 44vh; overflow: auto; }
+.dock-c > section { padding: 10px 14px 12px; border-left: 1px solid #e8ecf1; min-width: 0; display: grid; gap: 8px 10px; align-content: start; }
+.dock-c > section:first-child { border-left: 0; }
+.dock-c h3 { grid-column: 1 / -1; margin: 0; text-align: left; font-size: 12.5px; color: var(--blue); }
+.dock-c .c2 { grid-template-columns: 1fr 1fr; } .dock-c .c3 { grid-template-columns: 1fr 1fr 1fr; } .dock-c .tut { grid-column: 1 / -1; }
+.dock-c .grp.ric-base, .dock-c .grp.ric-manca { padding: 4px 6px 6px; margin: -4px -6px -6px !important; border-radius: 5px; }
+.dock-c .grp.ric-manca label::after { content: " (manca)"; }
+.dock-c .dato { font-size: 13px; } .dock-c .dato b { display: block; font-size: 15px; color: var(--blue); margin-top: 3px; } .dock-c .dato b b { display: inline; }
+.dock-c.fl { grid-template-columns: repeat(3, 1fr); padding: 12px 14px; gap: 10px 14px; }
+
+/* assegna */
+body.desk #p-ass { display: grid; grid-template-columns: minmax(420px, 520px) minmax(0, 1fr); gap: 10px; }
+body.desk #p-ass.hidden { display: none !important; }
+body.desk .as-form { padding: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 12px; align-content: start; overflow: auto; }
+body.desk .as-form .tut { grid-column: 1 / -1; }
+body.desk .as-form .preview { margin-top: 8px; font-weight: 500; }
+body.desk .as-bott { display: flex; flex-wrap: wrap; gap: 8px; }
+body.desk #as-lato { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 200px); gap: 10px; min-height: 0; }
+.as-due { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; min-height: 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; align-content: flex-start; }
+.chips button { border: 1px solid #c6cfdb; background: #fff; border-radius: 4px; padding: 5px 9px; font: 500 12.5px 'Inter', sans-serif; color: var(--text); cursor: pointer; }
+.chips button:hover { border-color: var(--orange); } .chips button.on { background: var(--blue); border-color: var(--blue); color: #fff; }
+@media (max-width: 1240px) {
+  .d-nav button { padding: 0 10px; font-size: 13px; }
+  body.desk #d-top { gap: 8px; } body.desk #v-admin .d-trova input { width: 150px; } .d-trova kbd, #d-chi label { display: none; }
+  .dock-c { grid-template-columns: 2.4fr 1.2fr 1.6fr; } .dock-c > section:nth-child(4) { border-left: 0; } .dock-c > section:nth-child(n+4) { border-top: 1px solid #e8ecf1; }
+  body.desk #g-lista { grid-template-columns: minmax(0, 1fr) 270px; }
+  body.desk .mv-filtri { flex-wrap: wrap; }
+}
+
+/* ---------- movimento e interazione ---------- */
+body.desk #v-admin .btn, .chips button, .kpi button, .sett button, .bk { transition: background .15s, border-color .15s, color .15s, transform .15s, box-shadow .15s; }
+body.desk #v-admin .btn { border-radius: 7px; }
+body.desk #v-admin .btn:not(.ghost):not(.danger) { background: var(--orange); }
+body.desk #v-admin .btn:not(.ghost):not(.danger):hover:not(:disabled) { background: #0b5566; }
+.chips button { border-radius: 7px; } .chips button.on { background: var(--orange); border-color: var(--orange); }
+body.desk .mv-contesto { background: #e3f1f4; border-color: #b4d8df; color: #10424f; }
+body.desk .mvt tr.target td { background: #eef8f9; }
+body.desk .mvt tr.r td { transition: background .12s; }
+.st { border-radius: 20px; padding: 3px 10px; }
+.st-i::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: #0284c7; animation: batte 1.8s infinite; }
+@keyframes batte { 50% { opacity: .25; } }
+@keyframes entra { from { opacity: 0; transform: translateY(6px); } }
+@keyframes sale { from { opacity: 0; transform: translateY(26px); } }
+body.desk #p-ass, body.desk #p-dash, body.desk #p-res, body.desk #p-mod { animation: entra .22s ease-out; }
+.dock { animation: sale .22s ease-out; }
+.sett { display: flex; gap: 3px; }
+.sett button { width: 48px; border: 1px solid transparent; border-radius: 8px; background: none; padding: 4px 0 5px; font: 500 11px 'Inter', sans-serif; color: #6b8089; cursor: pointer; text-transform: capitalize; }
+.sett button b { display: block; font-size: 15px; color: var(--text); }
+.sett button:hover { background: #eef3f4; } .sett button.oggi { border-color: #9cc5cd; }
+.sett button.on { background: var(--orange); color: #cfe8ed; } .sett button.on b { color: #fff; }
+.interr { display: inline-flex; background: #eef3f4; border-radius: 8px; padding: 3px; margin-left: auto; }
+.interr button { border: 0; background: none; border-radius: 6px; padding: 5px 13px; font: 600 12.5px 'Inter', sans-serif; color: #48606a; cursor: pointer; }
+.interr button.on { background: #fff; color: var(--orange); box-shadow: 0 1px 3px rgba(16,36,43,.2); }
+.avanz { flex: none; height: 6px; display: flex; background: #e4ecee; }
+.avanz i { transition: width .5s ease; } .avanz .c { background: #22a565; } .avanz .i { background: #2b95d6; } .avanz .a { background: #a79be3; }
+.bacheca { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 12px; min-height: 100%; background: #f6f9fa; }
+.bacheca h3 { margin: 2px 2px 9px; text-align: left; font-size: 13px; } .bacheca h3 span { color: #6b8089; font-weight: 500; margin-left: 5px; }
+.bk { display: block; width: 100%; text-align: left; border: 1px solid #d3dee1; border-radius: 9px; background: #fff; padding: 10px 12px; margin-bottom: 8px; font: 400 12.5px/1.45 'Inter', sans-serif; color: #48606a; cursor: pointer; }
+.bk b { display: block; font-size: 13.5px; color: var(--text); } .bk:hover { transform: translateY(-2px); border-color: var(--orange); box-shadow: 0 8px 20px rgba(16,36,43,.12); }
+.fermo { width: 100%; background: none; border: 0; border-bottom: 1px solid #e8ecf1; font: 400 13px 'Inter', sans-serif; color: var(--text); text-align: left; cursor: pointer; }
+.fermo:hover { background: #dff1f3; } .fermo .vai { display: none; color: var(--orange); font-weight: 600; font-size: 12px; } .fermo:hover .vai { display: inline; } .fermo:hover small { display: none; }
+.rapidi { flex: none; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.rapidi button { border: 1px solid #c3d0d4; background: #fff; border-radius: 20px; padding: 5px 13px; font: 600 12.5px 'Inter', sans-serif; color: #48606a; cursor: pointer; transition: .15s; }
+.rapidi button:hover { border-color: var(--orange); color: var(--orange); } .rapidi button.on { background: var(--orange); border-color: var(--orange); color: #fff; }
+.rapidi button.male { color: #b42318; border-color: #eab4b0; } .rapidi button.male.on { background: #b42318; border-color: #b42318; color: #fff; } .rapidi .sp { flex: 1; }
+.top-t { display: flex; gap: 10px; flex: none; }
+.top-t button { flex: 1; min-width: 0; position: relative; overflow: hidden; border: 1px solid #d3dee1; border-radius: 9px; background: #fff; padding: 8px 12px 11px; text-align: left; font: 500 12px 'Inter', sans-serif; color: #6b8089; cursor: pointer; transition: .15s; }
+.top-t button:hover, .top-t button.on { border-color: var(--orange); } .top-t button.on { background: #dff1f3; }
+.top-t b { display: block; color: var(--text); font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top-t i { position: absolute; left: 0; bottom: 0; height: 4px; background: var(--orange); }
+.as-avv { color: #1e4b86; background: #e0ecfb; border-radius: 7px; padding: 8px 11px; font-weight: 600; font-size: 12.5px; } .as-avv:empty { display: none; }
+@media (max-height: 720px) { .top-t { display: none; } }
+@media (prefers-reduced-motion: reduce) { body.desk * { animation: none !important; transition: none !important; } }
+/* con la scheda aperta lascio piu' spazio alla tabella */
+body.desk #mv-lista:has(~ #mv-dock:not(.hidden)) .top-t { display: none; }
 </style>
 </head>
 <body>
@@ -172,9 +363,20 @@ table.mvt { border-collapse: collapse; width: 100%; font-size: 12.5px; }
 
 <!-- ADMIN -->
 <div id="v-admin" class="card hidden">
-  <img class="logo-sm" src="icon-512.png" alt="Priamus">
-  <h2>Area Admin</h2>
-  <div class="tabs">
+  <header id="d-top" class="desk-only">
+    <div class="d-marchio"><img src="icon-512.png" alt="Priamus Ecologica"></div>
+    <nav class="d-nav"><i id="d-cursore"></i>
+      <button data-p="giorno" onclick="vaiPag('giorno')">Giornata</button>
+      <button data-p="ass" onclick="vaiPag('ass')">Assegna viaggi</button>
+      <button data-p="flotta" onclick="vaiPag('flotta')">Viaggi in corso</button>
+      <button data-p="mod" onclick="vaiPag('mod')">Registro viaggi</button>
+      <button data-p="res" onclick="vaiPag('res')">Controlli<span id="d-nctrl" class="d-conta" style="display:none"></span></button>
+    </nav>
+    <div class="d-destra"><div class="d-trova"><input type="text" id="d-cerca" autocomplete="off" aria-label="Ricerca veloce" placeholder="Cerca camion, autista, tratta" oninput="trova()" onkeydown="tastiTrova(event)" onblur="chiudiTrova()"><kbd>Ctrl K</kbd><div id="d-ris"></div></div><div id="d-chi"></div><button class="d-esci" onclick="if(scartaOkMV())esci()">Esci</button></div>
+  </header>
+  <img class="logo-sm solo-tel" src="icon-512.png" alt="Priamus">
+  <h2 class="solo-tel">Area Admin</h2>
+  <div class="tabs solo-tel">
     <button class="tab on" id="t-ass" onclick="tab('ass')">📝 Assegna</button>
     <button class="tab" id="t-dash" onclick="tab('dash')">📊 Dashboard</button>
     <button class="tab" id="t-res" onclick="tab('res')">🔎 Controlli</button>
@@ -182,60 +384,84 @@ table.mvt { border-collapse: collapse; width: 100%; font-size: 12.5px; }
   </div>
 
   <div id="p-ass">
+   <div class="pan"><h2 class="desk-only">Nuovo viaggio</h2><div class="as-form">
     <div class="grp">
-      <label>📅 Data dei viaggi</label>
-      <input type="date" id="a-data">
+      <label><span class="solo-tel">📅 </span>Data dei viaggi</label>
+      <input type="date" id="a-data" onchange="caricaLatoAssegna()">
       <div class="hint">Vale per tutti i viaggi che assegni adesso.</div>
     </div>
-    <div class="grp"><label>Autista</label><select id="a-autista"></select></div>
-    <div class="grp"><label>Camion (modello)</label><select id="a-mezzo" onchange="preview()"></select></div>
+    <div class="grp"><label>Autista</label><select id="a-autista" onchange="segnaLiberi()"></select></div>
+    <div class="grp"><label>Camion (modello)</label><select id="a-mezzo" onchange="preview();segnaLiberi()"></select></div>
     <div class="grp"><label>Rimorchio</label><select id="a-rimorchio"></select></div>
-    <div class="grp">
+    <div class="grp tut">
       <label>Tratta (viaggio chiave)</label>
       <select id="a-tratta" onchange="preview()"></select>
       <div id="a-preview" class="preview hidden"></div>
     </div>
-    <div class="grp">
+    <div class="grp tut">
       <label>Nota per l'autista (facoltativa)</label>
       <input type="text" id="a-nota" placeholder="Es. chiamare all'arrivo…">
     </div>
+    <div id="as-avv" class="as-avv tut desk-only"></div>
+    <div class="as-bott tut">
     <button class="btn orange" onclick="assegna()">Conferma assegnazione</button>
-    <button class="btn ghost" style="margin-top:8px;padding:9px;font-size:12px;" onclick="aggiornaDati()">🔄 Aggiorna autisti, camion e tratte</button>
-    <button class="btn ghost" style="margin-top:8px;padding:9px;font-size:12px;" onclick="provaNotifica()">🔔 Manda una notifica di prova all'autista scelto</button>
-    <div id="msg-admin" class="msg hidden"></div>
+    <button class="btn ghost" style="margin-top:8px;padding:9px;font-size:12px;" onclick="aggiornaDati()"><span class="solo-tel">🔄 </span>Aggiorna autisti, camion e tratte</button>
+    <button class="btn ghost" style="margin-top:8px;padding:9px;font-size:12px;" onclick="provaNotifica()"><span class="solo-tel">🔔 </span>Manda una notifica di prova all'autista scelto</button>
+    </div>
+   </div></div>
+   <div id="as-lato" class="desk-only">
+    <div class="pan"><h2>Già assegnati il <i id="as-giorno" style="font-style:normal"></i> <span id="as-n"></span></h2><div class="pan-sc" id="as-tab"><div class="vuoto">Caricamento…</div></div></div>
+    <div class="as-due">
+     <div class="pan"><h2>Autisti liberi <span id="as-na"></span></h2><div class="pan-sc chips" id="as-aut"></div></div>
+     <div class="pan"><h2>Camion liberi <span id="as-nc"></span></h2><div class="pan-sc chips" id="as-cam"></div></div>
+    </div>
+   </div>
+   <div id="msg-admin" class="msg hidden"></div>
   </div>
 
   <div id="p-dash" class="hidden">
-    <div style="display:flex;gap:8px;margin-bottom:16px">
+    <div class="solo-tel" style="display:flex;gap:8px;margin-bottom:16px">
       <button id="vd-giorno" class="btn" style="flex:1;padding:10px;font-size:12px;margin-top:0" onclick="vistaDash('giorno')">🚚 Camion del giorno</button>
       <button id="vd-flotta" class="btn ghost" style="flex:1;padding:10px;font-size:12px;margin-top:0" onclick="vistaDash('flotta')">🛣️ Viaggi in corso</button>
     </div>
 
     <div id="vista-giorno">
+     <div class="barra">
       <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">
         <button class="btn ghost" style="width:46px;padding:10px;margin-top:0" onclick="spostaGiorno(-1)">◀</button>
         <input type="date" id="g-data" style="flex:1;margin:0" onchange="GIORNO_SEL=this.value;caricaGiornata()">
         <button class="btn ghost" style="width:46px;padding:10px;margin-top:0" onclick="spostaGiorno(1)">▶</button>
+        <button class="btn ghost desk-only" onclick="GIORNO_SEL=null;caricaGiornata()">Oggi</button>
       </div>
-      <div id="g-titolo" style="text-align:center;font-weight:700;color:var(--blue);margin:8px 0 14px;text-transform:capitalize"></div>
+      <div id="g-titolo" style="text-align:center;font-weight:700;color:var(--blue);margin:8px 0 14px"></div>
+      <div id="g-sett" class="sett desk-only"></div><span class="sp desk-only"></span>
+      <input type="search" class="desk-only" style="width:170px" placeholder="Filtra la giornata" oninput="G_CERCA=this.value.trim();disegnaGiornataDesk(G_DATI)"><div id="g-kpi" class="kpi desk-only"></div>
+     </div>
       <div id="g-msg" class="msg hidden"></div>
       <div id="g-lista"></div>
     </div>
 
     <div id="vista-flotta" class="hidden">
-      <p class="sub" style="margin-top:0">Viaggi assegnati o in corso, da modificare</p>
-      <button class="btn" style="padding:10px;font-size:13px;margin-top:0" onclick="caricaFlotta()">🔄 Aggiorna</button>
+      <p class="sub solo-tel" style="margin-top:0">Viaggi assegnati o in corso, da modificare</p>
+     <div class="barra"><h1 class="desk-only">Viaggi assegnati e in corso</h1><span class="sp desk-only"></span>
+      <input type="search" id="fl-cerca" class="desk-only" style="width:260px" placeholder="Cerca autista, tratta, camion" oninput="disegnaFlottaDesk()">
+      <button class="btn" style="padding:10px;font-size:13px;margin-top:0" onclick="caricaFlotta()"><span class="solo-tel">🔄 </span>Aggiorna</button>
+     </div>
       <div id="msg-dash" class="msg hidden"></div>
       <div id="lista-flotta" style="margin-top:16px;"></div>
+      <div id="fl-dock" class="dock desk-only hidden"></div>
     </div>
   </div>
 
   <div id="p-res" class="hidden">
     <div id="vista-anomalie">
-      <p class="sub">Errori e dati sospetti in viaggi e rifornimenti</p>
+      <p class="sub solo-tel">Errori e dati sospetti in viaggi e rifornimenti</p>
+     <div class="barra">
       <div id="ctrl-periodi" style="display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap"></div>
-      <div id="ctrl-msg" class="msg hidden"></div>
+      <span class="sp desk-only"></span>
       <div id="ctrl-kpi"></div>
+     </div>
+      <div id="ctrl-msg" class="msg hidden"></div>
       <div id="ctrl-lista"></div>
     </div>
   </div>
@@ -243,21 +469,27 @@ table.mvt { border-collapse: collapse; width: 100%; font-size: 12.5px; }
   <div id="p-mod" class="hidden">
     <button id="mv-indietro" class="btn-indietro hidden" onclick="tornaAnomalie()">← Torna alle anomalie</button>
     <p class="sub">Correggi i viaggi, anche quelli chiusi, senza toccare il foglio</p>
-    <div class="mv-filtri">
-      <div class="grp"><label>Chi modifica</label><input type="text" id="mv-chi" placeholder="Il tuo nome" onchange="mvSalvaChi(this.value.trim())" oninput="this.style.borderColor=''"></div>
+   <div class="barra mv-barra">
+    <div class="mv-filtri" id="mv-filtri">
+      <div class="grp" id="grp-chi"><label>Chi modifica</label><input type="text" id="mv-chi" placeholder="Il tuo nome" onchange="mvSalvaChi(this.value.trim())" oninput="this.style.borderColor=''"></div>
       <div class="grp"><label>Dal</label><input type="date" id="mv-dal"></div>
       <div class="grp"><label>Al</label><input type="date" id="mv-al"></div>
       <div class="grp"><label>Camion</label><select id="mv-camion"></select></div>
       <div class="grp"><label>Autista</label><select id="mv-autista"></select></div>
       <div class="grp"><label>Stato</label><select id="mv-stato"><option value="">Tutti</option><option>Completato</option><option>In Corso</option><option>Assegnato</option></select></div>
-      <div class="grp"><label>Cerca</label><input type="text" id="mv-testo" placeholder="tratta, nota…" onkeydown="if(event.key==='Enter')cercaViaggi()"></div>
+      <div class="grp"><label>Cerca</label><input type="text" id="mv-testo" placeholder="tratta, nota…" onkeydown="if(event.key==='Enter'&&scartaOkMV())cercaViaggi()"></div>
     </div>
-    <button class="btn" style="margin-top:0" onclick="cercaViaggi()">Cerca viaggi</button>
+    <button class="btn" style="margin-top:0" onclick="if(scartaOkMV())cercaViaggi()">Cerca viaggi</button>
+   </div>
     <div id="mv-msg" class="msg hidden"></div>
     <div id="mv-lista" style="margin-top:14px"></div>
+    <div id="mv-dock" class="dock desk-only hidden"></div>
   </div>
 
-  <button class="btn ghost" style="margin-top:26px;" onclick="esci()">Esci</button>
+  <button class="btn ghost solo-tel" style="margin-top:26px;" onclick="esci()">Esci</button>
+  <footer id="d-stato" class="desk-only"><span id="d-info"></span><span class="sp"></span>
+    <span id="d-legenda" class="d-leg"><i style="background:#fde047"></i>dato che forma il ricavo &nbsp; <i style="background:#fca5a5"></i>dato che manca, ricavo a zero</span>
+    <span id="d-ora"></span></footer>
 </div>
 
 <!-- AUTISTA -->
@@ -265,7 +497,7 @@ table.mvt { border-collapse: collapse; width: 100%; font-size: 12.5px; }
   <img class="logo-sm" src="icon-512.png" alt="Priamus">
   <h2>Benvenuto,<br><span id="nome-loggato" style="color:var(--orange)"></span></h2>
 
-  <div id="box-notifiche" class="hidden" style="background:#fff7ed;border:1px solid #fdba74;border-radius:12px;padding:14px;margin:14px 0;text-align:center">
+  <div id="box-notifiche" class="hidden" style="background:#e6f3f5;border:1px solid #9ccbd5;border-radius:12px;padding:14px;margin:14px 0;text-align:center">
     <div id="not-testo" style="font-size:14px;line-height:1.4">🔔 Attiva le notifiche: ti avvisiamo sul telefono appena ti viene assegnato un viaggio.</div>
     <button id="not-btn" class="btn orange" style="margin-top:10px" onclick="attivaNotifiche(false)">🔔 Attiva notifiche</button>
   </div>
@@ -519,6 +751,8 @@ async function login() {
     if (res.role === "admin") {
       passAdmin = pass;
       mostra("v-admin");
+      applicaDesk();
+      if (desk()) { GIORNO_SEL = null; vaiPag("giorno"); }
       // prepara la Dashboard in sottofondo: al tocco sara' gia' pronta
       api("statoFlotta").then(f => { FLOTTA = f; }).catch(() => {});
     } else {
@@ -544,6 +778,8 @@ function esci() {
   $("pass").value = "";
   nascondi("err-login"); nascondi("msg-admin"); nascondi("msg-aut");
   toggleRif(false);
+  MV_APERTO = null; FL_APERTO = null; $("mv-dock").innerHTML = "";
+  applicaDesk();
   tab("ass");
   window.scrollTo(0, 0);
 }
@@ -641,7 +877,8 @@ function tab(quale) {
   if (quale === "dash") vistaDash(VISTA_DASH);
   if (quale === "res") caricaControlli();
   if (quale === "mod") apriModifica();
-  aggiornaLarghezzaAdmin();
+  if (quale === "ass") caricaLatoAssegna();
+  segnaPag(quale === "dash" ? VISTA_DASH : quale);
 }
 
 function preview() {
@@ -691,6 +928,7 @@ async function assegna() {
     const res = await api("assegna", payload);
     msg("msg-admin", res.msg, "ok");
     setTimeout(() => nascondi("msg-admin"), 2500);
+    caricaLatoAssegna();
     // aggiorno la dashboard in sottofondo, senza far aspettare nessuno
     api("statoFlotta").then(f => { FLOTTA = f; }).catch(() => {});
   } catch (e) {
@@ -723,6 +961,7 @@ async function caricaFlotta() {
 }
 
 function disegnaFlotta(flotta) {
+  if (desk()) { disegnaFlottaDesk(); return; }
   const box = $("lista-flotta");
   {
     if (!flotta.length) {
@@ -821,6 +1060,7 @@ async function salvaModifica(id) {
     });
     msg("msg-dash", res.msg, "ok");
     setTimeout(() => nascondi("msg-dash"), 2500);
+    FL_APERTO = null;
     caricaFlotta();
   } catch (e) {
     msg("msg-dash", "Modifica NON salvata: " + e.message, "err");
@@ -1180,10 +1420,11 @@ function disegnaPeriodi() {
       o[1] + "</button>").join("");
 }
 
-const CTRL_COL = { alta: ["#dc2626", "#fef2f2", "Da correggere"], media: ["#f59e0b", "#fffbeb", "Da verificare"], bassa: ["#64748b", "#f8fafc", "Piccole cose"] };
+const CTRL_COL = { alta: ["#dc2626", "#fef2f2", "Da correggere"], media: ["#2563eb", "#eff5fd", "Da verificare"], bassa: ["#64748b", "#f8fafc", "Piccole cose"] };
 
 function disegnaControlli() {
   if (!CTRL) return;
+  if (desk()) { disegnaControlliDesk(); return; }
   const c = CTRL.conteggi;
   const tot = c.alta + c.media + c.bassa;
 
@@ -1284,6 +1525,7 @@ function oraTesto(o) {
 async function caricaGiornata() {
   if (!GIORNO_SEL) GIORNO_SEL = isoLocale(new Date());
   $("g-data").value = GIORNO_SEL;
+  if (desk()) disegnaSettimana();
   const nomiG = ["domenica", "lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato"];
   const d = new Date(GIORNO_SEL + "T12:00:00");
   $("g-titolo").textContent = (GIORNO_SEL === isoLocale(new Date()) ? "Oggi, " : "") + nomiG[d.getDay()] + " " +
@@ -1300,7 +1542,8 @@ async function caricaGiornata() {
 }
 
 function disegnaGiornata(g) {
-  const coloreStato = { "Completato": ["#dcfce7", "#15803d"], "In Corso": ["#e0f2fe", "#0369a1"], "Assegnato": ["#fff7ed", "#ea580c"] };
+  if (desk()) { disegnaGiornataDesk(g); return; }
+  const coloreStato = { "Completato": ["#dcfce7", "#15803d"], "In Corso": ["#e0f2fe", "#0369a1"], "Assegnato": ["#f1ebfc", "#6d3fc0"] };
   let html =
     "<div style='display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px'>" +
     "<div style='background:#f0fdf4;border:1px solid var(--border);border-top:4px solid #16a34a;border-radius:10px;padding:10px;text-align:center'>" +
@@ -1331,10 +1574,10 @@ function disegnaGiornata(g) {
       (c.giorni === 1 ? "ultimo viaggio il giorno prima" : "fermo da " + c.giorni + " giorni · ultimo viaggio " + c.ultimo);
     const lungo = c.giorni == null || c.giorni >= 3;
     return "<div style='display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--border);border-left:5px solid " +
-      (lungo ? "#f59e0b" : "#cbd5e1") + ";border-radius:10px;padding:10px;margin-bottom:6px'>" +
+      (lungo ? "#2563eb" : "#cbd5e1") + ";border-radius:10px;padding:10px;margin-bottom:6px'>" +
       "<div style='flex:1;min-width:0'><div style='font-size:13px;font-weight:700;color:var(--blue)'>" + escH(c.nome) +
         " <span style='font-weight:500;color:var(--light);font-size:11px'>" + escH(c.targa) + "</span></div>" +
-      "<div style='font-size:11.5px;color:" + (lungo ? "#b45309" : "var(--light)") + "'>" + escH(da) + "</div></div></div>";
+      "<div style='font-size:11.5px;color:" + (lungo ? "#1d4ed8" : "var(--light)") + "'>" + escH(da) + "</div></div></div>";
   }).join("");
   $("g-lista").innerHTML = html;
 }
@@ -1353,11 +1596,14 @@ function apriModifica() {
     const oggi = new Date(), ieri = new Date(); ieri.setDate(ieri.getDate() - 1);
     $("mv-dal").value = isoLocale(ieri); $("mv-al").value = isoLocale(oggi);
   }
+  riempiFiltriMV();
+  $("mv-indietro").classList.toggle("hidden", !MV_DA_CONTROLLI);
+  if (!MV.length || MV_DA_APRIRE) cercaViaggi();
+}
+function riempiFiltriMV() {
   $("mv-camion").innerHTML = "<option value=''>Tutti i camion</option>" + opzioni(DATI.mezzi, $("mv-camion").value);
   $("mv-autista").innerHTML = "<option value=''>Tutti gli autisti</option>" + opzioni(DATI.autisti, $("mv-autista").value);
   if (!$("mv-chi").value) $("mv-chi").value = mvChi();
-  $("mv-indietro").classList.toggle("hidden", !MV_DA_CONTROLLI);
-  if (!MV.length || MV_DA_APRIRE) cercaViaggi();
 }
 
 // freccia "Torna alle anomalie": la segnalazione appena corretta sparisce perché la lista si ricarica
@@ -1389,21 +1635,16 @@ function apriDaControlli() {
     else apriViaggioMV(id);
   }
   setTimeout(() => {
-    const el = document.querySelector(".mvt tr.ed") || $("mvr-" + id) || $("mvc-" + id);
+    const el = $("mvr-" + id) || $("mvc-" + id);
     if (el) el.scrollIntoView({ block: "center", behavior: "smooth" });
-    // sul computer porto in vista le colonne dei km (la tabella e' piu' larga dello schermo)
-    const wrap = document.querySelector(".mvt-wrap");
-    if (wrap) {
-      const th = wrap.querySelectorAll("th");
-      if (th[8]) wrap.scrollLeft = Math.max(0, th[8].offsetLeft - th[0].offsetWidth - th[6].offsetWidth - th[7].offsetWidth - 10);
-    }
   }, 50);
 }
 
 async function cercaViaggi() {
   MV_APERTO = null;
   MV_CONTESTO = MV_DA_APRIRE;      // arrivo da una segnalazione: mostro il viaggio con i 2 prima e i 2 dopo
-  MV_EVID = {};
+  MV_EVID = {}; MV_ORD = { k: "", v: 1 }; MV_SOLO = ""; MV_TOP = "";
+  dockMV();
   $("mv-lista").innerHTML = "<p style='text-align:center;color:var(--light);padding:18px'>Ricerca…</p>";
   nascondi("mv-msg");
   try {
@@ -1421,7 +1662,7 @@ async function cercaViaggi() {
   }
 }
 
-function euro(n) { return n == null || n === "" ? "—" : Number(n).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €"; }
+function euro(n) { return n == null || n === "" ? "—" : Number(n).toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: "always" }) + " €"; }
 function dataIt(iso) { return iso ? iso.split("-").reverse().join("/") : "—"; }
 
 function intestazioneMV(info) {
@@ -1477,21 +1718,23 @@ function stileEvidMV(id, campo) {
 function disegnaMV(info) {
   if (info) MV_INFO = info; else info = MV_INFO;
   if (MV.length && mvLargo()) {
-    $("mv-lista").innerHTML = intestazioneMV(info) + tabellaMV();
+    $("mv-lista").innerHTML = (MV_CONTESTO ? intestazioneMV(info) : testataMV()) + tabellaMV();
+    dockMV();
+    barraStato(info && info.troppi ? "Mostro i primi 300 viaggi di " + info.totale + ": restringi i filtri" : MV.length + (MV.length === 1 ? " viaggio" : " viaggi"));
     if (MV_APERTO) segnaMV(MV_APERTO);
     return;
   }
-  if (!MV.length) { $("mv-lista").innerHTML = "<div class='viaggio' style='text-align:center;color:var(--light)'>Nessun viaggio trovato.</div>"; return; }
-  const col = { "Completato": "#16a34a", "In Corso": "#0284c7", "Assegnato": "#ea580c" };
+  if (!MV.length) { if (desk()) barraStato("0 viaggi"); $("mv-lista").innerHTML = "<div class='viaggio' style='text-align:center;color:var(--light)'>Nessun viaggio trovato.</div>"; return; }
+  const col = { "Completato": "#16a34a", "In Corso": "#0284c7", "Assegnato": "#6d3fc0" };
   let html = intestazioneMV(info);
   html += MV.map(cardMV).join("");
   $("mv-lista").innerHTML = html;
 }
 
 function cardMV(v) {
-  const col = { "Completato": "#16a34a", "In Corso": "#0284c7", "Assegnato": "#ea580c" };
+  const col = { "Completato": "#16a34a", "In Corso": "#0284c7", "Assegnato": "#6d3fc0" };
   const evid = MV_EVID[v.id] ? Object.keys(MV_EVID[v.id]).map(k => MV_EVID[v.id][k]) : [];
-  return "<div id='mvc-" + v.id + "' style='background:" + (v.id === MV_CONTESTO ? "#fff7ed" : "#fff") + ";border:" + (v.id === MV_CONTESTO ? "2px solid var(--orange)" : "1px solid var(--border)") + ";border-left:5px solid " + (col[v.stato] || "#94a3b8") +
+  return "<div id='mvc-" + v.id + "' style='background:" + (v.id === MV_CONTESTO ? "#e6f3f5" : "#fff") + ";border:" + (v.id === MV_CONTESTO ? "2px solid var(--orange)" : "1px solid var(--border)") + ";border-left:5px solid " + (col[v.stato] || "#94a3b8") +
     ";border-radius:10px;margin-bottom:8px'>" +
       "<div onclick=\"apriViaggioMV('" + v.id + "')\" style='padding:11px;cursor:pointer'>" +
         "<div style='display:flex;gap:8px'><div style='flex:1;min-width:0'>" +
@@ -1514,9 +1757,9 @@ function elementoMV(id) { return $("mvr-" + id) || $("mvc-" + id); }
 function ridisegnaUnoMV(id) {
   const v = MV.find(x => x.id === id);
   if (!v) return;
-  if ($("mvr-" + id)) $("mvr-" + id).outerHTML = (MV_APERTO === id ? rigaEditMV(v) : rigaVistaMV(v));
+  if ($("mvr-" + id)) $("mvr-" + id).outerHTML = rigaVistaMV(v);
   else if ($("mvc-" + id)) $("mvc-" + id).outerHTML = cardMV(v);
-  if (MV_APERTO === id) segnaMV(id);
+  if (MV_APERTO === id) { if (desk()) dockMV(); segnaMV(id); }
 }
 
 // tiene fermo sullo schermo il viaggio "id" mentre sopra si apre o si chiude qualcosa
@@ -1533,6 +1776,16 @@ function senzaSaltiMV(id, cambia) {
 }
 
 function apriViaggioMV(id) {
+  if (!scartaOkMV()) return;
+  if (desk()) {
+    const prima = MV_APERTO;
+    MV_APERTO = prima === id ? null : id;
+    if (prima && prima !== id) ridisegnaUnoMV(prima);
+    ridisegnaUnoMV(id);
+    dockMV();
+    if (MV_APERTO) { segnaMV(id); $("mvr-" + id).scrollIntoView({ block: "nearest" }); }
+    return;
+  }
   senzaSaltiMV(id, () => {
     const prima = MV_APERTO;
     MV_APERTO = (prima === id ? null : id);
@@ -1732,7 +1985,7 @@ async function salvaViaggioMV(id) {
       return;
     }
     senzaSaltiMV(id, () => {
-      MV_APERTO = null;
+      if (!desk()) MV_APERTO = null;
       if (MV_CONTESTO) { calcolaEvidenzeMV(); MV.forEach(x => ridisegnaUnoMV(x.id)); }
       else ridisegnaUnoMV(id);
     });
@@ -1799,50 +2052,47 @@ async function salvaExtraMV(id) {
 let MV_INFO = null;
 function mvLargo() { return window.innerWidth >= 900; }
 
-function aggiornaLarghezzaAdmin() {
-  const mod = !$("p-mod").classList.contains("hidden");
-  $("v-admin").classList.toggle("largo", mod && mvLargo());
-}
-
 let _mvModo = null;
 window.addEventListener("resize", () => {
   const m = mvLargo();
-  if (_mvModo !== null && m !== _mvModo && !$("p-mod").classList.contains("hidden")) {
-    aggiornaLarghezzaAdmin();
-    MV_APERTO = null;
-    if (MV.length) disegnaMV(MV_INFO);
-  }
+  if (_mvModo === null) _mvModo = desk();
+  if (m === _mvModo) return;
   _mvModo = m;
+  if (!adminAperto()) return;
+  // si passa da computer a telefono o viceversa: ridisegno la pagina aperta
+  MV_APERTO = null; FL_APERTO = null; dockMV();
+  applicaDesk();
+  tab(D_PAG === "giorno" || D_PAG === "flotta" ? "dash" : D_PAG);
+  if (D_PAG === "mod" && MV.length) disegnaMV(MV_INFO);
 });
 
 const MV_COLONNE = [
-  ["Data", ""], ["Stato", ""], ["Tratta", ""], ["Autista", ""], ["Camion", ""], ["Rimorchio", ""],
-  ["KM part.", "num"], ["KM arr.", "num"], ["Km", "num"], ["N. viaggi", "num"],
-  ["Tonn.", "num"], ["Ore", "num"], ["Da tariffa", "num"], ["Ric. manuale", "num"], ["Totale", "num"],
-  ["Nota ufficio", ""], ["Nota autista", ""], ["Foto", ""], ["", ""]
+  ["Data", "", "data"], ["Stato", "", "stato"], ["Tratta", "", "tratta"], ["Autista", "", "autista"], ["Camion", "", "nomeCamion"], ["Rimorchio", "", "rimorchio"],
+  ["Km part.", "num", "kmP"], ["Km arr.", "num", "kmA"], ["Km", "num", "km"], ["Viaggi", "num", "nViaggi"],
+  ["Tonn.", "num", "ton"], ["Ore", "num", "ore"], ["Tariffa", "num", "ricavoTariffa"], ["Manuale", "num", "ricMan"], ["Totale", "num", "ricavoTotale"],
+  ["Nota ufficio", "", "nota"], ["Nota autista", "", "notaAut"], ["Foto", ""]
 ];
 
 function tabellaMV() {
-  const col = { "Completato": "#16a34a", "In Corso": "#0284c7", "Assegnato": "#ea580c" };
-  const n = x => (x === "" || x == null) ? "" : Number(x).toLocaleString("it-IT");
-  let h = "<div class='mvt-wrap'><table class='mvt'><thead><tr>" +
-    MV_COLONNE.map(c => "<th class='" + c[1] + "'>" + c[0] + "</th>").join("") + "</tr></thead><tbody>";
-  MV.forEach(v => {
-    if (v.id === MV_APERTO) { h += rigaEditMV(v); return; }
-    h += rigaVistaMV(v);
-  });
-  return h + "</tbody></table></div>";
+  const L = visibiliMV(), somma = k => L.reduce((t, v) => t + (Number(v[k]) || 0), 0);
+  return "<div class='mvt-wrap'><table class='mvt'><thead><tr>" +
+    MV_COLONNE.map(c => "<th class='" + c[1] + "'" + (c[2] && !MV_CONTESTO ? " onclick=\"ordinaMV('" + c[2] + "')\" title='Ordina'" : "") + ">" + c[0] +
+      (c[2] && MV_ORD.k === c[2] ? (MV_ORD.v > 0 ? " ▲" : " ▼") : "") + "</th>").join("") + "</tr></thead><tbody>" +
+    L.map(rigaVistaMV).join("") + "</tbody>" +
+    (MV_CONTESTO ? "" : "<tfoot><tr><td>Totale</td><td colspan='7'>" + L.length + (L.length === 1 ? " riga" : " righe") + "</td><td class='num'>" + somma("km").toLocaleString("it-IT") +
+      "</td><td colspan='3'></td><td class='num'>" + euro(somma("ricavoTariffa")) + "</td><td class='num'>" + euro(somma("ricMan")) + "</td><td class='num'>" + euro(somma("ricavoTotale")) + "</td><td colspan='3'></td></tr></tfoot>") +
+    "</table></div>";
 }
 
 function rigaVistaMV(v) {
-  const col = { "Completato": "#16a34a", "In Corso": "#0284c7", "Assegnato": "#ea580c" };
+  const col = { "Completato": "#16a34a", "In Corso": "#0284c7", "Assegnato": "#6d3fc0" };
   const n = x => (x === "" || x == null) ? "" : Number(x).toLocaleString("it-IT");
   let h = "";
     const rb = baseRicMV(v.tratta, v.ricMan); rb._m = { nViaggi: mancaMV("nViaggi", v.nViaggi, v.stato), ton: mancaMV("ton", v.ton, v.stato), ore: mancaMV("ore", v.ore, v.stato) };
     const ore = v.ore === "" ? "" : (Math.floor(v.ore) + ":" + String(Math.round((v.ore - Math.floor(v.ore)) * 60)).padStart(2, "0"));
-    h += "<tr class='r" + (v.id === MV_CONTESTO ? " target" : "") + "' id='mvr-" + v.id + "' onclick=\"apriViaggioMV('" + v.id + "')\" title='Clicca per modificare'>" +
+    h += "<tr class='r" + (v.id === MV_CONTESTO ? " target" : "") + (v.id === MV_APERTO ? " sel" : "") + "' id='mvr-" + v.id + "' onclick=\"apriViaggioMV('" + v.id + "')\" title='Clicca per modificare'>" +
       "<td>" + dataIt(v.data) + "</td>" +
-      "<td><span class='mvt-stato' style='color:" + (col[v.stato] || "#64748b") + "'>● " + escH(v.stato || "—") + "</span></td>" +
+      "<td>" + etStato(v.stato) + "</td>" +
       "<td><b>" + escH(v.tratta || "—") + "</b></td>" +
       "<td>" + escH(v.autista) + "</td>" +
       "<td>" + escH(v.nomeCamion) + (v.nomeCamion !== v.targa ? " <span class='mvt-sub'>" + escH(v.targa) + "</span>" : "") + "</td>" +
@@ -1855,48 +2105,359 @@ function rigaVistaMV(v) {
       "<td class='num'>" + euro(v.ricavoTariffa) + "</td>" +
       "<td" + attrRB(v.id, "ricMan", rb, "num") + ">" + (v.ricMan === "" ? "" : euro(v.ricMan)) + "</td>" +
       "<td class='num'><b>" + euro(v.ricavoTotale) + "</b></td>" +
-      "<td class='mvt-nota'>" + escH(v.nota) + "</td><td class='mvt-nota'>" + escH(v.notaAut) + "</td>" +
-      "<td>" + v.foto.map((u, i) => "<a href='" + escH(u) + "' target='_blank' rel='noopener' onclick='event.stopPropagation()'>📄" + (v.foto.length > 1 ? i + 1 : "") + "</a>").join(" ") + "</td>" +
-      "<td><span class='mvt-mod'>✏️ Modifica</span></td></tr>";
+      "<td class='mvt-nota' title=\"" + escH(v.nota) + "\">" + escH(v.nota) + "</td><td class='mvt-nota' title=\"" + escH(v.notaAut) + "\">" + escH(v.notaAut) + "</td>" +
+      "<td>" + v.foto.map((u, i) => "<a href='" + escH(u) + "' target='_blank' rel='noopener' onclick='event.stopPropagation()'>📄" + (v.foto.length > 1 ? i + 1 : "") + "</a>").join(" ") + "</td></tr>";
   return h;
 }
 
-function rigaEditMV(v) {
+// ============================================================
+//  AREA ADMIN DA COMPUTER: programma a tutto schermo (da 900 px in su)
+// ============================================================
+let D_PAG = "giorno";          // pagina aperta: giorno, flotta, ass, mod, res
+const CL_STATO = { "Completato": "st-c", "In Corso": "st-i", "Assegnato": "st-a" };
+function etStato(s) { return "<span class='st " + (CL_STATO[s] || "st-bassa") + "'>" + escH(s || "—") + "</span>"; }
+function adminAperto() { return !$("v-admin").classList.contains("hidden"); }
+function desk() { return document.body.classList.contains("desk"); }
+function barraStato(t) { $("d-info").textContent = t || ""; $("d-ora").textContent = "Aggiornato alle " + new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" }); }
+
+// accende o spegne la vista da computer; "Chi modifica" si sposta nella barra in alto
+function applicaDesk() {
+  const si = adminAperto() && mvLargo();
+  document.body.classList.toggle("desk", si);
+  const chi = $("grp-chi");
+  if (si) $("d-chi").appendChild(chi);
+  else $("mv-filtri").insertBefore(chi, $("mv-filtri").firstChild);
+  if (si && !$("mv-chi").value) $("mv-chi").value = mvChi();
+}
+
+function vaiPag(p) {
+  if (D_PAG === "mod" && p !== "mod" && !scartaOkMV()) return;
+  if (p === "giorno" || p === "flotta") { VISTA_DASH = p; tab("dash"); }
+  else tab(p);
+}
+function segnaPag(p) {
+  D_PAG = p;
+  document.querySelectorAll(".d-nav button").forEach(b => b.classList.toggle("on", b.dataset.p === p));
+  spostaCursore();
+  $("d-legenda").style.display = p === "mod" ? "" : "none";
+}
+// il riquadro colorato scorre sotto la voce di menu scelta
+function spostaCursore() {
+  const b = document.querySelector(".d-nav button.on"), c = $("d-cursore");
+  if (!b || !b.offsetWidth) return;
+  c.style.width = b.offsetWidth + "px"; c.style.transform = "translateX(" + b.offsetLeft + "px)";
+}
+window.addEventListener("resize", () => { if (desk()) spostaCursore(); });
+
+// ---------- ricerca veloce (Ctrl+K): camion, autista o tratta ----------
+let TR_L = [], TR_I = 0;
+function trova() {
+  const t = $("d-cerca").value.trim().toLowerCase();
+  const ha = (...x) => x.join(" ").toLowerCase().indexOf(t) >= 0;
+  TR_L = !t ? [] : [].concat(
+    (DATI.mezzi || []).filter(m => ha(m.label, m.targa)).slice(0, 5).map(m => ({ n: m.label, d: "Camion " + m.targa, k: "camion", v: m.targa })),
+    (DATI.autisti || []).filter(a => ha(a)).slice(0, 5).map(a => ({ n: a, d: "Autista", k: "autista", v: a })),
+    (DATI.regole || []).filter(x => ha(x.chiave)).slice(0, 5).map(x => ({ n: x.chiave, d: "Tratta", k: "testo", v: x.chiave })));
+  TR_I = 0; disegnaTrova();
+}
+function disegnaTrova() {
+  $("d-ris").innerHTML = TR_L.map((x, i) => "<button class='" + (i === TR_I ? "on" : "") + "' onmousedown='event.preventDefault();vaiTrova(" + i + ")'>" + escH(x.n) + "<span>" + escH(x.d) + "</span></button>").join("") ||
+    ($("d-cerca").value.trim() ? "<div class='vuoto' style='padding:16px'>Nessun risultato</div>" : "");
+}
+function tastiTrova(e) {
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (TR_L.length) TR_I = (TR_I + (e.key === "ArrowDown" ? 1 : TR_L.length - 1)) % TR_L.length; disegnaTrova(); }
+  else if (e.key === "Enter" && TR_L[TR_I]) vaiTrova(TR_I);
+  else if (e.key === "Escape") { e.stopPropagation(); chiudiTrova(); }
+}
+function chiudiTrova() { $("d-cerca").value = ""; $("d-ris").innerHTML = ""; $("d-cerca").blur(); }
+// apre il registro degli ultimi 30 giorni filtrato su quello che si e' scelto
+function vaiTrova(i) {
+  if (!scartaOkMV()) return;
+  const x = TR_L[i], p = periodoControlli("30");
+  chiudiTrova();
+  apriRegistro(p.dal, p.al, { [x.k]: x.v });
+}
+function apriRegistro(dal, al, f) {
+  MV_APERTO = null; riempiFiltriMV();
+  $("mv-dal").value = dal; $("mv-al").value = al; $("mv-stato").value = "";
+  $("mv-camion").value = f.camion || ""; $("mv-autista").value = f.autista || ""; $("mv-testo").value = f.testo || "";
+  MV = []; MV_CONTESTO = null; MV_DA_CONTROLLI = false;
+  tab("mod");
+}
+
+// modifiche non salvate nella scheda aperta del registro: chiedo prima di perderle
+function scartaOkMV() {
+  if (!desk() || !MV_APERTO || !$("mv-salva-" + MV_APERTO)) return true;
+  return !Object.keys(cambiMV(MV_APERTO).dopo).length || confirm("Ci sono modifiche non salvate su questo viaggio. Vuoi scartarle?");
+}
+
+// ---------- Giornata ----------
+let G_DATI = null, G_FILTRO = "", G_CERCA = "";
+let G_VISTA = "tabella"; try { G_VISTA = localStorage.getItem("priamus_vista") || "tabella"; } catch (e) {}
+function vistaGiornata(v) { G_VISTA = v; try { localStorage.setItem("priamus_vista", v); } catch (e) {} disegnaGiornataDesk(G_DATI); }
+function filtraGiornata(s) { G_FILTRO = G_FILTRO === s ? "" : s; disegnaGiornataDesk(G_DATI); }
+function disegnaSettimana() {
+  const s = new Date(GIORNO_SEL + "T12:00:00"), oggi = isoLocale(new Date());
+  s.setDate(s.getDate() - (s.getDay() + 6) % 7);
+  let h = "";
+  for (let i = 0; i < 7; i++) {
+    const g = isoLocale(s);
+    h += "<button class='" + (g === GIORNO_SEL ? "on" : "") + (g === oggi ? " oggi" : "") + "' onclick=\"GIORNO_SEL='" + g + "';caricaGiornata()\">" + s.toLocaleDateString("it-IT", { weekday: "short" }) + "<b>" + s.getDate() + "</b></button>";
+    s.setDate(s.getDate() + 1);
+  }
+  $("g-sett").innerHTML = h;
+}
+function disegnaGiornataDesk(g) {
+  if (!g) return;
+  G_DATI = g;
+  const tutti = [];
+  g.alLavoro.forEach(c => c.viaggi.forEach(v => tutti.push({ c: c, v: v })));
+  const q = s => tutti.filter(x => x.v.stato === s).length, S = ["Assegnato", "In Corso", "Completato"];
+  $("g-kpi").innerHTML = "<div><b>" + g.alLavoro.length + "</b>camion su " + g.totaleCamion + "</div>" +
+    [["Assegnato", "assegnati"], ["In Corso", "in corso"], ["Completato", "completati"]].map(x =>
+      "<button class='" + (G_FILTRO === x[0] ? "on" : "") + "' title='Mostra solo questi' onclick=\"filtraGiornata('" + x[0] + "')\"><b>" + q(x[0]) + "</b>" + x[1] + "</button>").join("");
+  const t = G_CERCA.toLowerCase();
+  const l = tutti.filter(x => (!G_FILTRO || x.v.stato === G_FILTRO) && (!t || [x.c.nome, x.c.targa, x.v.autista, x.v.tratta, x.v.rimorchio].join(" ").toLowerCase().indexOf(t) >= 0));
+  const apri = x => "onclick=\"apriDaGiornata('" + escH(x.c.targa) + "')\" title='Apri nel registro viaggi'";
+  let corpo;
+  if (!l.length) corpo = "<div class='vuoto'>" + (tutti.length ? "Nessun viaggio con questo filtro." : "Nessun viaggio in questa giornata.") + "</div>";
+  else if (G_VISTA === "bacheca") corpo = "<div class='bacheca'>" + S.map(s => {
+    const z = l.filter(x => x.v.stato === s);
+    return "<div><h3>" + (s === "Assegnato" ? "Assegnati" : s === "Completato" ? "Completati" : "In corso") + "<span>" + z.length + "</span></h3>" + z.map(x =>
+      "<button class='bk' " + apri(x) + "><b>" + escH(x.v.tratta) + "</b>" + escH(x.v.autista) + "<br>" + escH(x.c.nome) + (oraTesto(x.v.ora) ? ", partito alle " + escH(oraTesto(x.v.ora)) : "") + "</button>").join("") + "</div>";
+  }).join("") + "</div>";
+  else corpo = "<table class='mvt'><thead><tr><th>Camion</th><th>Targa</th><th>Autista</th><th>Tratta</th><th>Rimorchio</th><th>Inizio</th><th>Stato</th></tr></thead><tbody>" +
+    l.map((x, i) => { const primo = !i || l[i - 1].c !== x.c; return "<tr class='r' " + apri(x) + "><td>" + (primo ? "<b>" + escH(x.c.nome) + "</b>" : "") + "</td><td>" + (primo ? escH(x.c.targa) : "") + "</td>" +
+      "<td>" + escH(x.v.autista) + "</td><td><b>" + escH(x.v.tratta) + "</b></td><td>" + escH(x.v.rimorchio === "—" ? "" : x.v.rimorchio) + "</td><td>" + escH(oraTesto(x.v.ora)) + "</td><td>" + etStato(x.v.stato) + "</td></tr>"; }).join("") + "</tbody></table>";
+  const pc = s => tutti.length ? q(s) / tutti.length * 100 : 0;
+  const sc = $("g-sc"), top = sc ? sc.scrollTop : 0;
+  $("g-lista").innerHTML =
+    "<div class='pan'><h2>Viaggi della giornata <span>" + (l.length === tutti.length ? l.length : l.length + " di " + tutti.length) + "</span>" +
+        "<div class='interr'><button class='" + (G_VISTA === "tabella" ? "on" : "") + "' onclick=\"vistaGiornata('tabella')\">Tabella</button><button class='" + (G_VISTA === "bacheca" ? "on" : "") + "' onclick=\"vistaGiornata('bacheca')\">Bacheca</button></div></h2>" +
+      "<div class='avanz' title='" + q("Completato") + " completati su " + tutti.length + "'><i class='c' style='width:" + pc("Completato") + "%'></i><i class='i' style='width:" + pc("In Corso") + "%'></i><i class='a' style='width:" + pc("Assegnato") + "%'></i></div>" +
+      "<div class='pan-sc' id='g-sc'>" + corpo + "</div></div>" +
+    "<div class='pan'><h2>Camion fermi <span>" + g.fermi.length + "</span></h2><div class='pan-sc'>" +
+      (g.fermi.map(c => {
+        const lungo = c.giorni == null || c.giorni >= 3;
+        return "<button class='fermo" + (lungo ? " lungo" : "") + "' onclick=\"assegnaFermo('" + escH(c.targa) + "')\"><span><b>" + escH(c.nome) + "</b> <span class='mvt-sub'>" + escH(c.targa) + "</span></span><small>" +
+          (c.giorni == null ? "nessun viaggio recente" : c.giorni === 1 ? "dal giorno prima" : "da " + c.giorni + " giorni") + "</small><span class='vai'>Assegna viaggio</span></button>";
+      }).join("") || "<div class='vuoto'>Lavorano tutti.</div>") + "</div></div>";
+  $("g-sc").scrollTop = top;
+  barraStato(g.alLavoro.length + " camion al lavoro su " + g.totaleCamion + ". Si aggiorna da sola ogni 2 minuti");
+}
+function apriDaGiornata(targa) { apriRegistro(GIORNO_SEL, GIORNO_SEL, { camion: targa }); }
+// clic su un camion fermo: apre Assegna con camion e giorno gia' scelti
+function assegnaFermo(targa) { $("a-data").value = GIORNO_SEL; $("a-mezzo").value = targa; tab("ass"); preview(); }
+// aggiornamento silenzioso della giornata, solo se la pagina e' davvero in vista
+setInterval(async () => {
+  if (!desk() || D_PAG !== "giorno" || document.hidden || !G_DATI) return;
+  const g0 = GIORNO_SEL;
+  try { const g = await api("giornata", { data: g0 }); if (D_PAG === "giorno" && GIORNO_SEL === g0) disegnaGiornataDesk(g); } catch (e) {}
+}, 120000);
+
+// ---------- Viaggi in corso ----------
+let FL_APERTO = null;
+function disegnaFlottaDesk() {
+  const t = $("fl-cerca").value.trim().toLowerCase();
+  const l = FLOTTA.filter(v => !t || [v.autista, v.chiave, v.mezzo, v.targaMezzo, v.rimorchio, v.nota].join(" ").toLowerCase().indexOf(t) >= 0)
+    .sort((a, b) => String(b.dataISO).localeCompare(String(a.dataISO)) || a.autista.localeCompare(b.autista));
+  if (FL_APERTO && !FLOTTA.some(v => v.id === FL_APERTO)) FL_APERTO = null;
+  if (!FL_APERTO) { $("fl-dock").classList.add("hidden"); $("fl-dock").innerHTML = ""; }
+  $("lista-flotta").innerHTML = "<div class='mvt-wrap'>" + (l.length
+    ? "<table class='mvt'><thead><tr><th>Data</th><th>Stato</th><th>Autista</th><th>Tratta</th><th>Camion</th><th>Rimorchio</th><th>Nota</th></tr></thead><tbody>" +
+      l.map(v => "<tr class='r" + (v.id === FL_APERTO ? " sel" : "") + "' id='flr-" + v.id + "' onclick=\"apriFlotta('" + v.id + "')\"><td>" + escH(v.data) + "</td><td>" + etStato(v.stato) + "</td><td>" + escH(v.autista) +
+        "</td><td><b>" + escH(v.chiave || (v.partenza + " → " + v.arrivo)) + "</b></td><td>" + escH(v.mezzo) + "</td><td>" + escH(v.rimorchio) + "</td><td class='mvt-nota' style='max-width:380px' title=\"" + escH(v.nota) + "\">" + escH(v.nota) + "</td></tr>").join("") + "</tbody></table>"
+    : "<div class='vuoto'>" + (t ? "Nessun viaggio corrisponde alla ricerca." : "Nessun viaggio assegnato o in corso.") + "</div>") + "</div>";
+  barraStato(l.length + (l.length === 1 ? " viaggio" : " viaggi") + " assegnati o in corso");
+}
+function apriFlotta(id) {
+  FL_APERTO = FL_APERTO === id ? null : id;
+  disegnaFlottaDesk();
+  const v = FLOTTA.find(x => x.id === FL_APERTO);
+  if (!v) return;
+  const c = (et, h) => "<div class='grp'><label>" + et + "</label>" + h + "</div>";
+  const fuori = (val, lista) => val && !lista.some(x => (typeof x === "string" ? x : x.targa) === val) ? "<option value=\"" + escH(val) + "\" selected>" + escH(val) + " (non in elenco)</option>" : "";
+  $("fl-dock").innerHTML =
+    "<div class='dock-t'><b>" + escH(v.chiave || "Viaggio") + "</b><span>" + escH(v.autista) + ", " + escH(v.data) + "</span>" + etStato(v.stato) + "<span class='sp'></span>" +
+      "<button class='btn danger' onclick=\"elimina('" + v.id + "', FLOTTA.find(x => x.id === '" + v.id + "').autista)\">Elimina viaggio</button>" +
+      "<button class='btn ghost' onclick=\"apriFlotta('" + v.id + "')\">Chiudi</button>" +
+      "<button class='btn orange' onclick=\"salvaModifica('" + v.id + "')\">Salva modifiche</button></div>" +
+    "<div class='dock-c fl'>" +
+      c("Data", "<input type='date' id='m-data-" + v.id + "' value='" + escH(v.dataISO || "") + "'>") +
+      c("Autista", "<select id='m-aut-" + v.id + "'>" + fuori(v.autista, DATI.autisti) + opzioni(DATI.autisti, v.autista) + "</select>") +
+      c("Tratta", "<select id='m-tra-" + v.id + "'>" + fuori(v.chiave, (DATI.regole || []).map(r => r.chiave)) + opzioniTratte(v.chiave) + "</select>") +
+      c("Camion", "<select id='m-mez-" + v.id + "'>" + fuori(v.targaMezzo, DATI.mezzi) + opzioni(DATI.mezzi, v.targaMezzo) + "</select>") +
+      c("Rimorchio", "<select id='m-rim-" + v.id + "'>" + (v.targaRimorchio ? "" : "<option value='' selected>nessuno</option>") + fuori(v.targaRimorchio, DATI.rimorchi) + opzioni(DATI.rimorchi, v.targaRimorchio) + "</select>") +
+      c("Nota per l'autista", "<input type='text' id='m-not-" + v.id + "' value=\"" + escH(v.nota) + "\">") +
+    "</div>";
+  $("fl-dock").classList.remove("hidden");
+  const r = $("flr-" + id); if (r) r.scrollIntoView({ block: "nearest" });
+}
+
+// ---------- Assegna: situazione del giorno a fianco ----------
+let AS_VIAGGI = [];
+async function caricaLatoAssegna() {
+  if (!desk()) return;
+  const g0 = $("a-data").value;
+  if (!g0) return;
+  $("as-giorno").textContent = dataIt(g0);
+  try {
+    const g = await api("giornata", { data: g0 });
+    if ($("a-data").value !== g0) return;           // nel frattempo la data e' cambiata
+    const v = [];
+    g.alLavoro.forEach(c => c.viaggi.forEach(x => v.push({ c: c, x: x })));
+    v.sort((a, b) => a.x.autista.localeCompare(b.x.autista));
+    $("as-tab").innerHTML = v.length ? "<table class='mvt'><thead><tr><th>Autista</th><th>Tratta</th><th>Camion</th><th>Rimorchio</th><th>Stato</th></tr></thead><tbody>" +
+      v.map((r, i) => "<tr class='r' onclick='copiaAssegnato(" + i + ")' title='Usa lo stesso autista e camion per un altro viaggio'><td>" + escH(r.x.autista) + "</td><td><b>" + escH(r.x.tratta) + "</b></td><td>" + escH(r.c.nome) + " <span class='mvt-sub'>" + escH(r.c.targa) + "</span></td><td>" +
+        escH(r.x.rimorchio === "—" ? "" : r.x.rimorchio) + "</td><td>" + etStato(r.x.stato) + "</td></tr>").join("") + "</tbody></table>" : "<div class='vuoto'>Nessun viaggio assegnato per questo giorno.</div>";
+    AS_VIAGGI = v;
+    const occ = {}; v.forEach(r => occ[r.x.autista] = 1);
+    const lib = (DATI.autisti || []).filter(a => !occ[a]);
+    $("as-n").textContent = v.length; $("as-na").textContent = lib.length; $("as-nc").textContent = g.fermi.length;
+    $("as-aut").innerHTML = lib.map(a => "<button data-v=\"" + escH(a) + "\" onclick=\"scegliLibero('a-autista',this)\">" + escH(a) + "</button>").join("");
+    $("as-cam").innerHTML = g.fermi.map(c => "<button data-v=\"" + escH(c.targa) + "\" onclick=\"scegliLibero('a-mezzo',this)\">" + escH(c.nome) + "</button>").join("");
+    segnaLiberi();
+    barraStato(v.length + " viaggi il " + dataIt(g0) + ", " + lib.length + " autisti e " + g.fermi.length + " camion liberi");
+  } catch (e) { $("as-tab").innerHTML = "<div class='vuoto'>" + escH(e.message) + "</div>"; }
+}
+function scegliLibero(campo, b) { $(campo).value = b.dataset.v; segnaLiberi(); if (campo === "a-mezzo") preview(); }
+function copiaAssegnato(i) { const r = AS_VIAGGI[i]; $("a-autista").value = r.x.autista; $("a-mezzo").value = r.c.targa; segnaLiberi(); preview(); }
+function segnaLiberi() {
+  const a = $("a-autista").value, m = $("a-mezzo").value, nA = AS_VIAGGI.filter(r => r.x.autista === a), nM = AS_VIAGGI.filter(r => r.c.targa === m && r.x.autista !== a);
+  $("as-avv").textContent = [nA.length ? a + " ha già: " + nA.map(r => r.x.tratta).join(", ") + "." : "", nM.length ? "Il camion è già con " + nM.map(r => r.x.autista).filter((x, i, l) => l.indexOf(x) === i).join(", ") + "." : ""].filter(Boolean).join(" ");
+  [["as-aut", "a-autista"], ["as-cam", "a-mezzo"]].forEach(p => $(p[0]).querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.v === $(p[1]).value)));
+}
+
+// ---------- Controlli ----------
+let CTRL_GRAV = "";
+function filtraCtrl(g) { CTRL_GRAV = g; disegnaControlli(); }
+function disegnaControlliDesk() {
+  const c = CTRL.conteggi, tot = c.alta + c.media + c.bassa;
+  $("d-nctrl").textContent = c.alta; $("d-nctrl").style.display = c.alta ? "" : "none"; spostaCursore();
+  $("ctrl-kpi").innerHTML = "<div class='kpi'>" + [["", tot, "Tutte"], ["alta", c.alta, "Da correggere"], ["media", c.media, "Da verificare"], ["bassa", c.bassa, "Piccole cose"]]
+    .map(x => "<button class='" + (CTRL_GRAV === x[0] ? "on" : "") + "' onclick=\"filtraCtrl('" + x[0] + "')\"><b>" + x[1] + "</b>" + x[2] + "</button>").join("") + "</div>";
+  const ord = { alta: 0, media: 1, bassa: 2 };
+  const l = CTRL.segnalazioni.filter(s => !CTRL_GRAV || s.gravita === CTRL_GRAV).slice().sort((a, b) => ord[a.gravita] - ord[b.gravita]);
+  const sc = document.querySelector("#ctrl-lista .mvt-wrap"), top = sc ? sc.scrollTop : 0;
+  $("ctrl-lista").innerHTML = "<div class='mvt-wrap'>" + (l.length
+    ? "<table class='mvt'><thead><tr><th>Gravità</th><th>Giorno</th><th>Segnalazione</th><th>Dettaglio</th><th>Riga</th><th></th></tr></thead><tbody>" + l.map(s => {
+        const conf = CTRL_CONF === s.chiave, k = encodeURIComponent(s.chiave).replace(/'/g, "%27");
+        return "<tr class='seg" + (s.viaggio ? " r' onclick=\"vaiAModifica('" + encodeURIComponent(s.viaggio) + "','" + s.giorno + "')\" title='Apri il viaggio nel registro'" : "'") + ">" +
+          "<td><span class='st st-" + s.gravita + "'>" + CTRL_COL[s.gravita][2] + "</span></td><td style='white-space:nowrap'>" + dataIt(s.giorno) + "</td><td style='min-width:230px'><b>" + escH(s.titolo) + "</b></td><td>" + escH(s.dettaglio) + "</td><td>" + (s.riga || "") + "</td>" +
+          "<td style='text-align:right;white-space:nowrap'><button class='mvt-btn" + (conf ? "' style='background:#dc2626'" : " ghost'") + " onclick=\"event.stopPropagation();ignoraControllo('" + k + "')\">" + (conf ? "Confermi? Clicca di nuovo" : "È corretto, ignora") + "</button></td></tr>";
+      }).join("") + "</tbody></table>"
+    : "<div class='vuoto'>Nessuna segnalazione in questo periodo.</div>") + "</div>";
+  document.querySelector("#ctrl-lista .mvt-wrap").scrollTop = top;
+  barraStato("Periodo " + dataIt(CTRL.dal) + " - " + dataIt(CTRL.al) + (CTRL.ignorati ? ", " + CTRL.ignorati + " ignorate" : ""));
+}
+
+// ---------- Registro viaggi: ordinamento e scheda in basso ----------
+let MV_ORD = { k: "", v: 1 }, MV_SOLO = "", MV_TOP = "";
+// righe a cui manca il dato del ricavo (quelle in rosso)
+function senzaRicavo(v) { const b = baseRicMV(v.tratta, v.ricMan); return !b.ricMan && ["ton", "ore", "nViaggi"].some(k => b[k] && mancaMV(k, v[k], v.stato)); }
+function visibiliMV() { return MV_CONTESTO ? MV : MV.filter(v => (!MV_SOLO || senzaRicavo(v)) && (!MV_TOP || v.tratta === MV_TOP)); }
+function rapidoMV(p) {
+  if (!scartaOkMV()) return;
+  const o = new Date(), i = new Date(); i.setDate(i.getDate() - 1);
+  const r = p === "oggi" ? { dal: isoLocale(o), al: isoLocale(o) } : p === "ieri" ? { dal: isoLocale(i), al: isoLocale(i) } : periodoControlli(p);
+  MV_APERTO = null; $("mv-dal").value = r.dal; $("mv-al").value = r.al; cercaViaggi();
+}
+function filtroMV(tipo, val) {
+  if (!scartaOkMV()) return;
+  MV_APERTO = null;
+  if (tipo === "solo") MV_SOLO = MV_SOLO ? "" : "1"; else MV_TOP = MV_TOP === val ? "" : val;
+  disegnaMV();
+}
+function testataMV() {
+  const o = new Date(), i = new Date(); i.setDate(i.getDate() - 1);
+  const dal = $("mv-dal").value, al = $("mv-al").value, u = (a, b) => dal === a && al === b, P = k => periodoControlli(k);
+  const manca = MV.filter(senzaRicavo).length, som = {};
+  MV.forEach(v => { if (v.tratta) som[v.tratta] = (som[v.tratta] || 0) + (Number(v.ricavoTotale) || 0); });
+  const top = Object.keys(som).filter(k => som[k] > 0).sort((a, b) => som[b] - som[a]).slice(0, 6), max = top.length ? som[top[0]] : 1;
+  const b = (k, n, on) => "<button class='" + (on ? "on" : "") + "' onclick=\"rapidoMV('" + k + "')\">" + n + "</button>";
+  return "<div class='rapidi'>" + b("oggi", "Oggi", u(isoLocale(o), isoLocale(o))) + b("ieri", "Ieri", u(isoLocale(i), isoLocale(i))) + b("7", "7 giorni", u(P("7").dal, P("7").al)) + b("mese", "Questo mese", u(P("mese").dal, P("mese").al)) + "<span class='sp'></span>" +
+      (MV_TOP ? "<button class='on' data-t=\"" + escH(MV_TOP) + "\" onclick='filtroMV(\"top\",this.dataset.t)'>" + escH(MV_TOP) + " &times;</button>" : "") +
+      (manca || MV_SOLO ? "<button class='male" + (MV_SOLO ? " on" : "") + "' onclick=\"filtroMV('solo')\">" + manca + " senza dato del ricavo</button>" : "") + "</div>" +
+    (top.length > 1 ? "<div class='top-t'>" + top.map(k => "<button class='" + (MV_TOP === k ? "on" : "") + "' data-t=\"" + escH(k) + "\" title='Mostra solo questa tratta' onclick='filtroMV(\"top\",this.dataset.t)'><b>" + escH(k) + "</b>" + euro(som[k]) + "<i style='width:" + som[k] / max * 100 + "%'></i></button>").join("") + "</div>" : "");
+}
+function ordinaMV(k) {
+  MV_ORD = { k: k, v: MV_ORD.k === k ? -MV_ORD.v : 1 };
+  const val = x => x[k] === "" || x[k] == null ? null : x[k];
+  MV.sort((a, b) => {
+    const p = val(a), q = val(b);
+    if (p === null || q === null) return p === q ? 0 : p === null ? 1 : -1;
+    return MV_ORD.v * (typeof p === "number" && typeof q === "number" ? p - q : String(p).localeCompare(String(q), "it"));
+  });
+  const box = document.querySelector("#mv-lista .mvt-wrap");
+  if (box) box.outerHTML = tabellaMV();
+}
+function dockMV() {
+  const box = $("mv-dock"), eraChiuso = box.classList.contains("hidden"), v = MV_APERTO && MV.find(x => x.id === MV_APERTO);
+  box.classList.toggle("hidden", !v);
+  box.innerHTML = v ? schedaMV(v) : "";
+  box.style.animation = eraChiuso ? "" : "none";   // si anima solo quando si apre
+}
+function schedaMV(v) {
   const id = v.id;
-  const inp = (k, tipo, val, w, extra) => "<input type='" + tipo + "' id='mv-" + k + "-" + id + "' value=\"" + escH(val == null ? "" : val) +
-    "\" style='width:" + w + "px" + (evidMV(id, k) ? ";border:2px solid #dc2626;background:#fff1f2" : "") + "' " +
-    (evidMV(id, k) ? "title=\"" + escH(evidMV(id, k)) + "\" " : "") + (extra || "") + " oninput=\"segnaMV('" + id + "')\">";
-  const sel = (k, opts, w) => "<select id='mv-" + k + "-" + id + "' style='width:" + w + "px' onchange=\"segnaMV('" + id + "')\">" + opts + "</select>";
-  const extraOpt = (val, lista) => (val && !(lista || []).some(x => (typeof x === "string" ? x : x.targa) === val))
+  const inp = (k, tipo, val, extra) => "<input type='" + tipo + "' id='mv-" + k + "-" + id + "' value=\"" + escH(val == null ? "" : val) + "\" " +
+    (evidMV(id, k) ? "style='border:2px solid #dc2626;background:#fff1f2' title=\"" + escH(evidMV(id, k)) + "\" " : "") + (extra || "") + " oninput=\"segnaMV('" + id + "')\">";
+  const sel = (k, opts) => "<select id='mv-" + k + "-" + id + "' onchange=\"segnaMV('" + id + "')\">" + opts + "</select>";
+  const fuori = (val, lista) => (val && !(lista || []).some(x => (typeof x === "string" ? x : x.targa) === val))
     ? "<option value=\"" + escH(val) + "\" selected>" + escH(val) + " (non in elenco)</option>" : "";
   const vuota = "<option value=''>—</option>";
-  const hh = Math.floor(Number(v.ore) || 0), mm = Math.round(((Number(v.ore) || 0) - hh) * 60);
+  const h = Math.floor(Number(v.ore) || 0), m = Math.round(((Number(v.ore) || 0) - h) * 60);
   const rb = baseRicMV(v.tratta, v.ricMan); rb._m = { nViaggi: mancaMV("nViaggi", v.nViaggi, v.stato), ton: mancaMV("ton", v.ton, v.stato), ore: mancaMV("ore", v.ore, v.stato) };
-  return "<tr class='ed' id='mvr-" + id + "'>" +
-    "<td>" + inp("data", "date", v.data, 135) + "</td>" +
-    "<td>" + sel("stato", vuota + STATI_MV.map(s => "<option" + (s === v.stato ? " selected" : "") + ">" + s + "</option>").join(""), 115) + "</td>" +
-    "<td>" + sel("tratta", vuota + extraOpt(v.tratta, (DATI.regole || []).map(r => r.chiave)) + opzioniTratte(v.tratta), 170) + "</td>" +
-    "<td>" + sel("autista", vuota + extraOpt(v.autista, DATI.autisti) + opzioni(DATI.autisti, v.autista), 170) + "</td>" +
-    "<td>" + sel("targa", vuota + extraOpt(v.targa, DATI.mezzi) + opzioni(DATI.mezzi, v.targa), 150) + "</td>" +
-    "<td>" + sel("rimorchio", "<option value=''>— nessuno —</option>" + extraOpt(v.rimorchio, DATI.rimorchi) + opzioni(DATI.rimorchi, v.rimorchio), 110) + "</td>" +
-    "<td>" + inp("kmP", "number", v.kmP, 95, "step='0.1'") + "</td>" +
-    "<td>" + inp("kmA", "number", v.kmA, 95, "step='0.1'") + "</td>" +
-    "<td class='num'" + stileEvidMV(id, "km") + "><span id='mv-kmcalc-" + id + "'></span></td>" +
-    "<td" + attrRB(id, "nViaggi", rb) + ">" + inp("nViaggi", "number", v.nViaggi, 55, "min='1' step='1'") + "</td>" +
-    "<td" + attrRB(id, "ton", rb, "rel") + ">" + inp("ton", "number", v.ton, 75, "step='0.01'") + "<div id='mv-tonhint-" + id + "' class='mvt-avviso'></div></td>" +
-    "<td" + attrRB(id, "ore", rb) + " style='white-space:nowrap'><select id='mv-oreh-" + id + "' style='width:62px' onchange=\"segnaMV('" + id + "')\">" + opzioniOreSel(v.ore === "" ? "" : hh) + "</select>" +
-      " <select id='mv-orem-" + id + "' style='width:62px' onchange=\"segnaMV('" + id + "')\">" + opzioniMinSel(v.ore === "" ? "" : mm) + "</select></td>" +
-    "<td class='num'>" + euro(v.ricavoTariffa) + "</td>" +
-    "<td" + attrRB(id, "ricMan", rb) + ">" + inp("ricMan", "number", v.ricMan, 85, "step='0.01' title='Si somma al ricavo da tariffa'") + "</td>" +
-    "<td class='num'><b>" + euro(v.ricavoTotale) + "</b></td>" +
-    "<td>" + inp("nota", "text", v.nota, 170) + "</td>" +
-    "<td>" + inp("notaAut", "text", v.notaAut, 170) + "</td>" +
-    "<td>" + v.foto.map((u, i) => "<a href='" + escH(u) + "' target='_blank' rel='noopener'>📄" + (v.foto.length > 1 ? i + 1 : "") + "</a>").join(" ") + "</td>" +
-    "<td style='white-space:nowrap'><button class='mvt-btn' id='mv-salva-" + id + "' disabled style='opacity:.45' onclick=\"salvaViaggioMV('" + id + "')\">Nessuna modifica</button> " +
-      "<button class='mvt-btn ghost' onclick=\"apriViaggioMV('" + id + "')\">Annulla</button> " +
-      "<button class='mvt-btn ghost' title='Aggiunge una riga con lo stesso camion e giorno ma un altro cliente' onclick=\"apriExtraMV('" + id + "')\">➕ Carico extra</button></td>" +
-  "</tr>";
+  const evid = ["kmP", "kmA", "km"].map(k => evidMV(id, k)).filter(Boolean);
+  return "<div class='dock-t'><b>" + escH(v.tratta || "Senza tratta") + "</b><span>" + dataIt(v.data) + ", " + escH(v.autista) + ", " + escH(v.nomeCamion) + "</span><span class='sp'></span>" +
+      "<button class='btn ghost' title='Aggiunge una riga con lo stesso camion e giorno ma un altro cliente' onclick=\"apriExtraMV('" + id + "')\">Aggiungi carico extra</button>" +
+      "<button class='btn ghost' onclick=\"apriViaggioMV('" + id + "')\">Chiudi</button>" +
+      "<button class='btn orange' id='mv-salva-" + id + "' disabled style='opacity:.45' onclick=\"salvaViaggioMV('" + id + "')\">Nessuna modifica</button></div>" +
+    "<div class='dock-c'>" +
+    "<section class='c3'><h3>Viaggio</h3>" +
+      campoMV("Data", inp("data", "date", v.data)) +
+      campoMV("Stato", sel("stato", vuota + STATI_MV.map(s => "<option" + (s === v.stato ? " selected" : "") + ">" + s + "</option>").join(""))) +
+      campoMV("Tratta", sel("tratta", vuota + fuori(v.tratta, (DATI.regole || []).map(r => r.chiave)) + opzioniTratte(v.tratta))) +
+      campoMV("Autista", sel("autista", vuota + fuori(v.autista, DATI.autisti) + opzioni(DATI.autisti, v.autista))) +
+      campoMV("Camion", sel("targa", vuota + fuori(v.targa, DATI.mezzi) + opzioni(DATI.mezzi, v.targa))) +
+      campoMV("Rimorchio", sel("rimorchio", "<option value=''>nessuno</option>" + fuori(v.rimorchio, DATI.rimorchi) + opzioni(DATI.rimorchi, v.rimorchio))) +
+      "<div class='hint tut'>" + escH(v.partenza || "—") + " → " + escH(v.arrivo || "—") + ". Riga " + v.riga + " del registro.</div></section>" +
+    "<section class='c2'><h3>Chilometri</h3>" +
+      campoMV("Partenza", inp("kmP", "number", v.kmP, "step='0.1'")) + campoMV("Arrivo", inp("kmA", "number", v.kmA, "step='0.1'")) +
+      "<div class='dato tut'>Km del viaggio <b id='mv-kmcalc-" + id + "'></b></div>" +
+      (evid.length ? "<div class='hint tut' style='color:#b91c1c;font-weight:600'>" + escH(evid[0]) + "</div>" : "") + "</section>" +
+    "<section class='c2'><h3>Lavoro</h3>" +
+      campoRB(id, "nViaggi", rb, "Numero viaggi", inp("nViaggi", "number", v.nViaggi, "min='1' step='1'")) +
+      campoRB(id, "ton", rb, "Tonnellate", inp("ton", "number", v.ton, "step='0.01'")) +
+      "<div" + attrRB(id, "ore", rb, "grp tut") + "><label>Ore di lavoro</label><div style='display:flex;gap:8px'>" +
+        "<select id='mv-oreh-" + id + "' onchange=\"segnaMV('" + id + "')\">" + opzioniOreSel(v.ore === "" ? "" : h) + "</select>" +
+        "<select id='mv-orem-" + id + "' onchange=\"segnaMV('" + id + "')\">" + opzioniMinSel(v.ore === "" ? "" : m) + "</select></div></div>" +
+      "<div class='hint tut' id='mv-tonhint-" + id + "' style='color:#b91c1c;font-weight:600'></div></section>" +
+    "<section class='c2'><h3>Ricavo</h3>" +
+      "<div class='dato'>Da tariffa <b>" + euro(v.ricavoTariffa) + "</b></div><div class='dato'>Totale <b>" + euro(v.ricavoTotale) + "</b></div>" +
+      "<div" + attrRB(id, "ricMan", rb, "grp tut") + " title='Si somma al ricavo da tariffa'><label>Ricavo manuale (si somma)</label>" + inp("ricMan", "number", v.ricMan, "step='0.01'") + "</div></section>" +
+    "<section><h3>Note e foto</h3>" +
+      campoMV("Nota ufficio", inp("nota", "text", v.nota)) + campoMV("Nota autista", inp("notaAut", "text", v.notaAut)) +
+      "<div class='hint'>" + (v.foto.length ? v.foto.map((u, i) => "<a href='" + escH(u) + "' target='_blank' rel='noopener' style='margin-right:12px'>Foto " + (i + 1) + "</a>").join("") : "Nessuna foto") + "</div></section>" +
+    "</div>";
 }
+
+// tastiera: Ctrl+S salva, Esc chiude la scheda, frecce per scorrere i viaggi
+document.addEventListener("keydown", e => {
+  if (!desk() || $("mv-extra")) return;
+  const mod = D_PAG === "mod";
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("d-cerca").focus(); return; }
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s" && (mod ? MV_APERTO : FL_APERTO && D_PAG === "flotta")) {
+    e.preventDefault();
+    if (!mod) salvaModifica(FL_APERTO);
+    else if (!$("mv-salva-" + MV_APERTO).disabled) salvaViaggioMV(MV_APERTO);
+  } else if (e.key === "Escape") {
+    if (mod && MV_APERTO) apriViaggioMV(MV_APERTO);
+    else if (D_PAG === "flotta" && FL_APERTO) apriFlotta(FL_APERTO);
+  } else if (mod && MV_APERTO && (e.key === "ArrowDown" || e.key === "ArrowUp") && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) {
+    const L = visibiliMV(), n = L[L.findIndex(x => x.id === MV_APERTO) + (e.key === "ArrowDown" ? 1 : -1)];
+    if (n) { e.preventDefault(); apriViaggioMV(n.id); }
+  }
+});
 
 // ---------- rifornimento ----------
 function toggleRif(apri) {
