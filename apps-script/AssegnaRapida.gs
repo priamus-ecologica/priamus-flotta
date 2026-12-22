@@ -157,7 +157,8 @@ function anagrafiche_() {
   const shM = s.getSheetByName("ANAGRAFICA_MEZZI");
   const nM = Math.max(shM.getLastRow() - 1, 0);
   if (nM > 0) {
-    shM.getRange(2, 1, nM, 4).getValues().forEach(r => {
+    shM.getRange(2, 1, nM, 6).getValues().forEach(r => {
+      if (/^non pi/i.test(String(r[5] || "").trim())) return;   // non più in flotta
       const targa = String(r[1] || "").trim();
       const modello = String(r[3] || "").trim();
       if (targa) mezzi.push({ targa: targa, modello: modello || targa, categoria: String(r[2] || "").trim() });

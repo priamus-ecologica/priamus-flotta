@@ -112,7 +112,7 @@ async function base() {
     spreadsheetId: SHEET_ID,
     ranges: [
       "AUTISTI!A2:C200",
-      "ANAGRAFICA_MEZZI!A2:E200",
+      "ANAGRAFICA_MEZZI!A2:F200",
       "ANAGRAFICA_RIMORCHI!A2:B200",
       "REGOLE_VIAGGI!A2:K300"
     ]
@@ -128,12 +128,14 @@ async function base() {
   });
 
   const mezzi = {}, categoria = {};
+  const fuori = {};       // targhe segnate "Non più in flotta" (colonna F): restano solo nello storico
   const rigaMezzo = {};   // targa -> riga nel foglio ANAGRAFICA_MEZZI
   vM.forEach((r, i) => {
     const targa = String(r[1] || "").trim();
     if (targa) {
       mezzi[targa] = String(r[3] || "").trim() || targa;
       categoria[targa] = String(r[2] || "").trim();
+      if (/^non pi/i.test(String(r[5] || "").trim())) fuori[targa] = true;
       rigaMezzo[targa] = i + 2;          // +2 perche' partiamo dalla riga 2
     }
   });
@@ -155,7 +157,7 @@ async function base() {
     }
   });
 
-  _base = { autisti, pin, mezzi, rimorchi, regole, chiavePerArrivo, rigaMezzo, tariffe, categoria };
+  _base = { autisti, pin, mezzi, rimorchi, regole, chiavePerArrivo, rigaMezzo, tariffe, categoria, fuori };
   _baseTime = ora;
   return _base;
 }
@@ -205,7 +207,7 @@ async function azElenchi() {
 
   return {
     autisti: b.autisti,
-    mezzi: Object.keys(b.mezzi).map(t => ({ targa: t, label: b.mezzi[t] })),
+    mezzi: Object.keys(b.mezzi).filter(t => !b.fuori[t]).map(t => ({ targa: t, label: b.mezzi[t] })),
     rimorchi: Object.keys(b.rimorchi).map(t => ({ targa: t, label: b.rimorchi[t] })),
     regole: b.regole,
     tariffe: b.tariffe,
@@ -897,13 +899,14 @@ async function azGiornata(req) {
   const nomeDi = t => b.mezzi[t] || t;
   const alLavoro = Object.keys(lavoro).map(t => ({ targa: t, nome: nomeDi(t), viaggi: lavoro[t] }))
     .sort((x, y) => x.nome.localeCompare(y.nome));
-  const fermi = Object.keys(b.mezzi).filter(t => !lavoro[t]).map(t => ({
+  const inFlotta = Object.keys(b.mezzi).filter(t => !b.fuori[t] || lavoro[t]);   // un camion tolto conta solo nei giorni in cui ha lavorato
+  const fermi = inFlotta.filter(t => !lavoro[t]).map(t => ({
     targa: t, nome: nomeDi(t),
     ultimo: ultimo[t] ? serialToData(ultimo[t]) : "",
     giorni: ultimo[t] ? giorno - ultimo[t] : null
   })).sort((x, y) => (y.giorni == null ? 9999 : y.giorni) - (x.giorni == null ? 9999 : x.giorni));
 
-  return { data: serialToISO(giorno), alLavoro: alLavoro, fermi: fermi, totaleCamion: Object.keys(b.mezzi).length };
+  return { data: serialToISO(giorno), alLavoro: alLavoro, fermi: fermi, totaleCamion: inFlotta.length };
 }
 
 async function azIgnoraControllo(req) {
